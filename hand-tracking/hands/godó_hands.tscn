@@ -13,9 +13,9 @@
 [ext_resource type="Script" uid="uid://by434t17106ou" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="11_cvdvv"]
 [ext_resource type="Resource" uid="uid://dhbqusuodrl3r" path="res://addons/hand_pose_detector/poses/fist.tres" id="12_q0m23"]
 [ext_resource type="Script" uid="uid://cmyxeshkakwd8" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="13_da44y"]
-[ext_resource type="PackedScene" uid="uid://dbs8uvn01ach8" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
+[ext_resource type="PackedScene" uid="uid://du4uq70fwixae" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
 [ext_resource type="PackedScene" uid="uid://cend6ikv2su2t" path="res://hands/tip.tscn" id="15_3gry1"]
-[ext_resource type="PackedScene" uid="uid://djwjeo1w1sydx" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
+[ext_resource type="PackedScene" uid="uid://dpttsa8o4dxg6" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_f4vkd"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
 [ext_resource type="Script" uid="uid://dralaq8yxh8it" path="res://hands/hand_drawing/hand_drawing.gd" id="19_2of5o"]
@@ -260,64 +260,10 @@ text = "Godó HANDs"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.10548, 0)
 near = 0.001
 script = ExtResource("6_i4n1a")
-spawn_in_front = NodePath("../../content")
-
-[node name="TutorialLabel" type="Label3D" parent="XROrigin3D/XRCamera3D" unique_id=556560943]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, -1.2)
-pixel_size = 0.0007
-no_depth_test = true
-text = "CHINESE CHARACTER TO ELEMENT
-
-Right Thumb + Index: Draw
-Left Thumb + Index: Submit
-Left Thumb + Middle: Clear
-
-金  木  水  火  土"
-font_size = 48
-outline_size = 8
+spawn_in_front = NodePath("../../UIAnchor")
 
 [node name="AudioListener3D" type="AudioListener3D" parent="XROrigin3D/XRCamera3D" unique_id=2071563029]
 current = true
-
-[node name="RecognitionLabel" type="Label3D" parent="XROrigin3D/XRCamera3D" unique_id=2024381983]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -1)
-pixel_size = 0.001
-no_depth_test = true
-text = "Ready to write"
-font_size = 64
-outline_size = 8
-
-[node name="StrokeGuide" type="Node3D" parent="XROrigin3D/XRCamera3D" unique_id=520575659]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.05, -1.3)
-
-[node name="GuideTitle" type="Label3D" parent="XROrigin3D/XRCamera3D/StrokeGuide" unique_id=1990457984]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
-pixel_size = 0.0007
-no_depth_test = true
-text = "STROKE ORDER GUIDE"
-font_size = 48
-outline_size = 8
-
-[node name="GuideContent" type="Label3D" parent="XROrigin3D/XRCamera3D/StrokeGuide" unique_id=1528902652]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
-pixel_size = 0.0007
-no_depth_test = true
-text = "金  METAL — 8 strokes
-丿 ㇏ 一 一 丨 丶 丿 一
-
-木  WOOD — 4 strokes
-一 丨 丿 ㇏
-
-水  WATER — 4 strokes
-亅 ㇇ 丿 ㇏
-
-火  FIRE — 4 strokes
-丶 丿 丿 ㇏
-
-土  EARTH — 3 strokes
-一 丨 一"
-font_size = 40
-outline_size = 6
 
 [node name="left" type="XRNode3D" parent="XROrigin3D" unique_id=857214756]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28372958, 0.03631089, 0)
@@ -338,12 +284,12 @@ metadata/_custom_type_script = "uid://8qemx50ogm7m"
 
 [node name="LeftHandHumanoid2" parent="XROrigin3D/left" unique_id=1738900531 instance=ExtResource("14_180pi")]
 
-[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 2014602636) index="0" unique_id=425944089]
+[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 150273102) index="0" unique_id=47885808]
 surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
 
-[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 2014602636) index="1" unique_id=269424477]
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 150273102) index="1" unique_id=269424477]
 
-[node name="tip5" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 2014602636) index="2" unique_id=740102888 instance=ExtResource("15_3gry1")]
+[node name="tip5" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 150273102) index="2" unique_id=740102888 instance=ExtResource("15_3gry1")]
 transform = Transform3D(0.01489234, 0.39270008, 0.919546, -0.9930924, 0.11285266, -0.03211129, -0.11638325, -0.91271573, 0.39166808, -0.01110013, 0.04294307, -0.17161417)
 bone_name = "LeftIndexTip"
 bone_idx = 9
@@ -374,7 +320,7 @@ metadata/_custom_type_script = "uid://8qemx50ogm7m"
 
 [node name="RightHandHumanoid2" parent="XROrigin3D/right" unique_id=1270115842 instance=ExtResource("16_n6pw6")]
 
-[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 1789368235) index="0" unique_id=2043079582]
+[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 1885263796) index="0" unique_id=1906469677]
 bones/0/position = Vector3(-0.009999533, 0.020026566, 3.5932288e-05)
 bones/0/rotation = Quaternion(0.15032642, 0.82222533, -0.41320056, -0.36140388)
 bones/0/scale = Vector3(0.99999976, 0.9999999, 0.9999999)
@@ -388,7 +334,7 @@ bones/13/scale = Vector3(1, 1.0000002, 1.0000001)
 [node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="0" unique_id=514983887]
 hand_tracker = &"/user/hand_tracker/right"
 
-[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=952225276]
+[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=1857489177]
 surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
 
 [node name="tip5" type="BoneAttachment3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="2" unique_id=732703088]
@@ -430,6 +376,62 @@ auto_create = false
 visible = false
 scenes/global_mesh = SubResource("PackedScene_64m4s")
 
+[node name="UIAnchor" type="Node3D" parent="." unique_id=1846203517]
+
+[node name="TutorialLabel" type="Label3D" parent="UIAnchor" unique_id=556560943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, -1.2)
+pixel_size = 0.0007
+no_depth_test = true
+text = "CHINESE CHARACTER TO ELEMENT
+
+Right Thumb + Index: Draw
+Left Thumb + Index: Submit
+Left Thumb + Middle: Clear
+
+金  木  水  火  土"
+font_size = 48
+outline_size = 8
+
+[node name="RecognitionLabel" type="Label3D" parent="UIAnchor" unique_id=2024381983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -1)
+pixel_size = 0.001
+no_depth_test = true
+text = "Ready to write"
+font_size = 64
+outline_size = 8
+
+[node name="StrokeGuide" type="Node3D" parent="UIAnchor" unique_id=520575659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.05, -1.3)
+
+[node name="GuideTitle" type="Label3D" parent="UIAnchor/StrokeGuide" unique_id=1990457984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+pixel_size = 0.0007
+no_depth_test = true
+text = "STROKE ORDER GUIDE"
+font_size = 48
+outline_size = 8
+
+[node name="GuideContent" type="Label3D" parent="UIAnchor/StrokeGuide" unique_id=1528902652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+pixel_size = 0.0007
+no_depth_test = true
+text = "金  METAL — 8 strokes
+丿 ㇏ 一 一 丨 丶 丿 一
+
+木  WOOD — 4 strokes
+一 丨 丿 ㇏
+
+水  WATER — 4 strokes
+亅 ㇇ 丿 ㇏
+
+火  FIRE — 4 strokes
+丶 丿 丿 ㇏
+
+土  EARTH — 3 strokes
+一 丨 一"
+font_size = 40
+outline_size = 6
+
 [node name="start_passthrough" type="Node" parent="." unique_id=394152677]
 script = SubResource("GDScript_6uc5y")
 
@@ -453,8 +455,8 @@ environment = SubResource("Environment_c4jos")
 [node name="HandDrawing" type="Node3D" parent="." unique_id=741969858 node_paths=PackedStringArray("xr_origin", "recognition_label", "tutorial_label", "xr_camera")]
 script = ExtResource("19_2of5o")
 xr_origin = NodePath("../XROrigin3D")
-recognition_label = NodePath("../XROrigin3D/XRCamera3D/RecognitionLabel")
-tutorial_label = NodePath("../XROrigin3D/XRCamera3D/TutorialLabel")
+recognition_label = NodePath("../UIAnchor/RecognitionLabel")
+tutorial_label = NodePath("../UIAnchor/TutorialLabel")
 xr_camera = NodePath("../XROrigin3D/XRCamera3D")
 
 [node name="ElementManager" type="Node3D" parent="." unique_id=913247659 node_paths=PackedStringArray("xr_camera", "hand_drawing")]
