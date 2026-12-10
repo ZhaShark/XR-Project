@@ -20,6 +20,12 @@
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
 [ext_resource type="Script" uid="uid://dralaq8yxh8it" path="res://hands/hand_drawing/hand_drawing.gd" id="19_2of5o"]
 [ext_resource type="Script" uid="uid://dflahtic6ucyt" path="res://hands/hand_drawing/element_manager.gd" id="20_a0joh"]
+[ext_resource type="Script" uid="uid://di4s10fu7ggf0" path="res://levels/FingerTeleport.gd" id="21_tele"]
+[ext_resource type="Script" uid="uid://d4nyjj845vec7" path="res://levels/level_1_earth.gd" id="22_lvl1"]
+[ext_resource type="Script" uid="uid://x0htckigjalr" path="res://levels/level_2_water.gd" id="23_lvl2"]
+[ext_resource type="Script" uid="uid://cislvwfuqlvni" path="res://levels/water_target.gd" id="24_wtarget"]
+[ext_resource type="Script" uid="uid://bahm4on0q88hv" path="res://levels/level_3_wood.gd" id="26_lvl3"]
+[ext_resource type="Script" uid="uid://cx25m60slbev4" path="res://levels/level_4_forge.gd" id="27_lvl4"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_cvdvv")
@@ -135,6 +141,16 @@ _bundled = {
 "version": 3
 }
 
+[sub_resource type="StandardMaterial3D" id="Mat_L1_teleport"]
+shading_mode = 0
+albedo_color = Color(0.3, 0.9, 1, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_L1_teleport"]
+material = SubResource("Mat_L1_teleport")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.01
+
 [sub_resource type="GDScript" id="GDScript_6uc5y"]
 script/source = "extends Node
 
@@ -189,6 +205,60 @@ size = Vector2(100, 100)
 background_mode = 1
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L1_rock"]
+albedo_color = Color(0.42, 0.36, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L1_chasm"]
+albedo_color = Color(0.1, 0.08, 0.07, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L1_pillar"]
+albedo_color = Color(0.62, 0.5, 0.34, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_L1_door"]
+albedo_color = Color(0.36, 0.22, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L2_water"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.2, 0.55, 1, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L2_wood"]
+albedo_color = Color(0.45, 0.3, 0.16, 1)
+roughness = 0.9
+
+[sub_resource type="SphereShape3D" id="Shape_L2_target"]
+radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_L3_dirt"]
+albedo_color = Color(0.2, 0.15, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L3_bark"]
+albedo_color = Color(0.35, 0.22, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L3_leaf"]
+albedo_color = Color(0.25, 0.6, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L4_iron"]
+albedo_color = Color(0.4, 0.42, 0.45, 1)
+metallic = 0.8
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_L4_gold"]
+albedo_color = Color(1, 0.8, 0.2, 1)
+metallic = 1.0
+roughness = 0.3
+emission_enabled = true
+emission = Color(1, 0.7, 0.1, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_L4_soot"]
+albedo_color = Color(0.18, 0.16, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L4_fire"]
+shading_mode = 0
+albedo_color = Color(1, 0.5, 0.1, 1)
 
 [node name="root" type="Node3D" unique_id=1496378130]
 
@@ -255,12 +325,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3963589, 0.2808963, -0.491
 text = "Godó HANDs"
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 1.2)
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1130441161 node_paths=PackedStringArray("spawn_in_front")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.10548, 0)
 near = 0.001
 script = ExtResource("6_i4n1a")
-spawn_in_front = NodePath("../../UIAnchor")
+spawn_in_front = NodePath("../../CenterDummy")
 
 [node name="AudioListener3D" type="AudioListener3D" parent="XROrigin3D/XRCamera3D" unique_id=2071563029]
 current = true
@@ -376,24 +447,35 @@ auto_create = false
 visible = false
 scenes/global_mesh = SubResource("PackedScene_64m4s")
 
+[node name="FingerTeleport" type="Node3D" parent="XROrigin3D" unique_id=229126656 node_paths=PackedStringArray("xr_origin", "teleport_marker")]
+script = ExtResource("21_tele")
+xr_origin = NodePath("..")
+teleport_marker = NodePath("TeleportMarker")
+
+[node name="TeleportMarker" type="MeshInstance3D" parent="XROrigin3D/FingerTeleport" unique_id=1907866980]
+mesh = SubResource("Mesh_L1_teleport")
+
+[node name="CenterDummy" type="Node3D" parent="." unique_id=1300000002]
+
 [node name="UIAnchor" type="Node3D" parent="." unique_id=1846203517]
 
 [node name="TutorialLabel" type="Label3D" parent="UIAnchor" unique_id=556560943]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, -1.2)
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -0.7, -0.05, -1)
 pixel_size = 0.0007
 no_depth_test = true
-text = "CHINESE CHARACTER TO ELEMENT
+text = "CONTROLS
 
 Right Thumb + Index: Draw
 Left Thumb + Index: Submit
 Left Thumb + Middle: Clear
 
-金  木  水  火  土"
+Point Left Index + pinch
+Right Thumb + Middle: Teleport"
 font_size = 48
 outline_size = 8
 
 [node name="RecognitionLabel" type="Label3D" parent="UIAnchor" unique_id=2024381983]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, -1.1)
 pixel_size = 0.001
 no_depth_test = true
 text = "Ready to write"
@@ -401,7 +483,7 @@ font_size = 64
 outline_size = 8
 
 [node name="StrokeGuide" type="Node3D" parent="UIAnchor" unique_id=520575659]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.05, -1.3)
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 0.7, -0.05, -1)
 
 [node name="GuideTitle" type="Label3D" parent="UIAnchor/StrokeGuide" unique_id=1990457984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
@@ -452,17 +534,681 @@ shape = SubResource("WorldBoundaryShape3D_307sh")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=625995929]
 environment = SubResource("Environment_c4jos")
 
-[node name="HandDrawing" type="Node3D" parent="." unique_id=741969858 node_paths=PackedStringArray("xr_origin", "recognition_label", "tutorial_label", "xr_camera")]
+[node name="HandDrawing" type="Node3D" parent="." unique_id=741969858 node_paths=PackedStringArray("xr_origin", "recognition_label", "tutorial_label", "stroke_guide", "xr_camera")]
 script = ExtResource("19_2of5o")
 xr_origin = NodePath("../XROrigin3D")
 recognition_label = NodePath("../UIAnchor/RecognitionLabel")
 tutorial_label = NodePath("../UIAnchor/TutorialLabel")
+stroke_guide = NodePath("../UIAnchor/StrokeGuide")
 xr_camera = NodePath("../XROrigin3D/XRCamera3D")
 
 [node name="ElementManager" type="Node3D" parent="." unique_id=913247659 node_paths=PackedStringArray("xr_camera", "hand_drawing")]
 script = ExtResource("20_a0joh")
 xr_camera = NodePath("../XROrigin3D/XRCamera3D")
 hand_drawing = NodePath("../HandDrawing")
+
+[node name="Level1Earth" type="Node3D" parent="." unique_id=505909410]
+script = ExtResource("22_lvl1")
+
+[node name="UISpot" type="Marker3D" parent="Level1Earth" unique_id=1300000003]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 7, 0.8)
+
+[node name="StartCliff" type="CSGBox3D" parent="Level1Earth" unique_id=1100000001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 1.5)
+use_collision = true
+size = Vector3(6, 6, 5)
+material = SubResource("Mat_L1_rock")
+
+[node name="FarCliff" type="CSGBox3D" parent="Level1Earth" unique_id=1100000002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -10)
+use_collision = true
+size = Vector3(6, 6, 6)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallLeft" type="CSGBox3D" parent="Level1Earth" unique_id=1100000003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 4.5, -4.5)
+use_collision = true
+size = Vector3(1, 9, 19)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallRight" type="CSGBox3D" parent="Level1Earth" unique_id=1100000004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 4.5, -4.5)
+use_collision = true
+size = Vector3(1, 9, 19)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallBack" type="CSGBox3D" parent="Level1Earth" unique_id=1100000005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 4.5)
+use_collision = true
+size = Vector3(8, 9, 1)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallFar" type="CSGBox3D" parent="Level1Earth" unique_id=1100000006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -13.5)
+use_collision = true
+size = Vector3(8, 9, 1)
+material = SubResource("Mat_L1_rock")
+
+[node name="Doorway" type="CSGBox3D" parent="Level1Earth/WallFar" unique_id=1200000001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+operation = 2
+size = Vector3(1.6, 2.6, 2)
+
+[node name="ChasmFloor" type="CSGBox3D" parent="Level1Earth" unique_id=1100000007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -4)
+size = Vector3(6, 0.2, 6)
+material = SubResource("Mat_L1_chasm")
+
+[node name="EarthPillar" type="CSGBox3D" parent="Level1Earth" unique_id=1100000008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.7, -4)
+use_collision = true
+collision_layer = 0
+size = Vector3(1.6, 6, 1.6)
+material = SubResource("Mat_L1_pillar")
+
+[node name="Rune" type="Label3D" parent="Level1Earth/EarthPillar" unique_id=1100000009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0.81)
+pixel_size = 0.004
+modulate = Color(1, 0.75, 0.3, 1)
+text = "土"
+font_size = 96
+
+[node name="ChasmSign" type="Label3D" parent="Level1Earth" unique_id=1100000012]
+transform = Transform3D(1, 0, 0, 0, 0.643, 0.766, 0, -0.766, 0.643, 0, 6.15, -0.85)
+pixel_size = 0.0022
+modulate = Color(1, 0.85, 0.55, 1)
+text = "LEVEL 1 · EARTH
+Write 土 to raise the stone"
+font_size = 48
+outline_size = 8
+
+[node name="TeleportHint" type="Label3D" parent="Level1Earth" unique_id=1100000013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.3, -4)
+pixel_size = 0.0045
+modulate = Color(0.5, 0.95, 1, 1)
+text = "Point your LEFT index finger at the stone
+Pinch RIGHT thumb + middle finger to teleport"
+font_size = 40
+outline_size = 10
+
+[node name="Exit" type="Node3D" parent="Level1Earth" unique_id=1100000014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -11.5)
+
+[node name="DoorFrame" type="CSGCombiner3D" parent="Level1Earth/Exit" unique_id=1100000015]
+use_collision = true
+
+[node name="PostLeft" type="CSGBox3D" parent="Level1Earth/Exit/DoorFrame" unique_id=1100000016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.3, 0)
+size = Vector3(0.4, 2.6, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="PostRight" type="CSGBox3D" parent="Level1Earth/Exit/DoorFrame" unique_id=1100000017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.3, 0)
+size = Vector3(0.4, 2.6, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="TopFrame" type="CSGBox3D" parent="Level1Earth/Exit/DoorFrame" unique_id=1100000018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+size = Vector3(2.3, 0.4, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="Door" type="CSGBox3D" parent="Level1Earth/Exit" unique_id=1100000019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+use_collision = true
+size = Vector3(1.5, 2.2, 0.2)
+material = SubResource("Mat_L1_door")
+
+[node name="ExitLabel" type="Label3D" parent="Level1Earth/Exit" unique_id=1100000020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0.3)
+pixel_size = 0.004
+text = "EXIT"
+font_size = 64
+
+[node name="ExitArea" type="Marker3D" parent="Level1Earth" unique_id=1100000021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -10)
+
+[node name="Level2Water" type="Node3D" parent="." unique_id=1200000002]
+script = ExtResource("23_lvl2")
+
+[node name="UISpot" type="Marker3D" parent="Level2Water" unique_id=1300000004]
+transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, 0, 7.25, -15.9)
+
+[node name="EntryFloor" type="CSGBox3D" parent="Level2Water" unique_id=1200000003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -16.5)
+use_collision = true
+size = Vector3(8, 6, 5)
+material = SubResource("Mat_L1_rock")
+
+[node name="FarFloor" type="CSGBox3D" parent="Level2Water" unique_id=1200000004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -28.5)
+use_collision = true
+size = Vector3(8, 6, 7)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallLeft" type="CSGBox3D" parent="Level2Water" unique_id=1200000005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 6.5, -23)
+use_collision = true
+size = Vector3(1, 13, 18)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallRight" type="CSGBox3D" parent="Level2Water" unique_id=1200000006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 6.5, -23)
+use_collision = true
+size = Vector3(1, 13, 18)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallBack" type="CSGBox3D" parent="Level2Water" unique_id=1200000007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -32.5)
+use_collision = true
+size = Vector3(10, 13, 1)
+material = SubResource("Mat_L1_rock")
+
+[node name="Doorway" type="CSGBox3D" parent="Level2Water/WallBack" unique_id=1400000001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+operation = 2
+size = Vector3(1.6, 2.6, 2)
+
+[node name="River" type="CSGBox3D" parent="Level2Water" unique_id=1200000008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -22)
+size = Vector3(8, 0.1, 6)
+material = SubResource("Mat_L2_water")
+
+[node name="WaterWheel" type="Node3D" parent="Level2Water" unique_id=1200000009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 6.4, -21.5)
+
+[node name="Rim" type="CSGCylinder3D" parent="Level2Water/WaterWheel" unique_id=1200000010]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+radius = 1.6
+height = 0.25
+sides = 24
+material = SubResource("Mat_L2_wood")
+
+[node name="Hole" type="CSGCylinder3D" parent="Level2Water/WaterWheel/Rim" unique_id=1200000011]
+operation = 2
+radius = 1.35
+height = 0.4
+sides = 24
+
+[node name="Wood" type="CSGBox3D" parent="Level2Water/WaterWheel" unique_id=1200000012]
+size = Vector3(0.5, 0.12, 3.6)
+material = SubResource("Mat_L2_wood")
+
+[node name="Wood2" type="CSGBox3D" parent="Level2Water/WaterWheel" unique_id=1200000013]
+size = Vector3(0.5, 3.6, 0.12)
+material = SubResource("Mat_L2_wood")
+
+[node name="Wood3" type="CSGBox3D" parent="Level2Water/WaterWheel" unique_id=1200000014]
+transform = Transform3D(1, 0, 0, 0, 0.7071, -0.7071, 0, 0.7071, 0.7071, 0, 0, 0)
+size = Vector3(0.5, 0.12, 3.6)
+material = SubResource("Mat_L2_wood")
+
+[node name="Wood4" type="CSGBox3D" parent="Level2Water/WaterWheel" unique_id=1200000015]
+transform = Transform3D(1, 0, 0, 0, 0.7071, 0.7071, 0, -0.7071, 0.7071, 0, 0, 0)
+size = Vector3(0.5, 0.12, 3.6)
+material = SubResource("Mat_L2_wood")
+
+[node name="Axle" type="CSGBox3D" parent="Level2Water" unique_id=1200000016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 6.4, -21.5)
+size = Vector3(0.9, 0.18, 0.18)
+material = SubResource("Mat_L2_wood")
+
+[node name="WaterTop" type="CSGBox3D" parent="Level2Water" unique_id=1200000017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 8.5, -20.9)
+size = Vector3(0.9, 0.5, 0.9)
+material = SubResource("Mat_L2_wood")
+
+[node name="Inside" type="CSGBox3D" parent="Level2Water/WaterTop" unique_id=1200000018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+operation = 2
+size = Vector3(0.7, 0.5, 0.7)
+
+[node name="WaterTarget" type="Area3D" parent="Level2Water/WaterTop" unique_id=1200000020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+script = ExtResource("24_wtarget")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Water/WaterTop/WaterTarget" unique_id=1200000021]
+shape = SubResource("Shape_L2_target")
+
+[node name="Bracket" type="CSGBox3D" parent="Level2Water/WaterTop" unique_id=1200000022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.25, 0)
+size = Vector3(0.5, 0.15, 0.15)
+material = SubResource("Mat_L2_wood")
+
+[node name="Water" type="CSGBox3D" parent="Level2Water" unique_id=1200000019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 8.5, -20.9)
+size = Vector3(0.68, 0.3, 0.68)
+material = SubResource("Mat_L2_water")
+
+[node name="Waterfall" type="CSGBox3D" parent="Level2Water" unique_id=1200000023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 4.9, -20.75)
+size = Vector3(0.5, 6.7, 0.15)
+material = SubResource("Mat_L2_water")
+
+[node name="BridgePivot" type="Node3D" parent="Level2Water" unique_id=1200000024]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 6, -25)
+
+[node name="Bridge" type="CSGBox3D" parent="Level2Water/BridgePivot" unique_id=1200000025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 3.1)
+use_collision = true
+size = Vector3(2, 0.2, 6.2)
+material = SubResource("Mat_L2_wood")
+
+[node name="TowerLeft" type="CSGBox3D" parent="Level2Water" unique_id=1200000026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 7.75, -25.3)
+use_collision = true
+size = Vector3(0.4, 3.5, 0.4)
+material = SubResource("Mat_L1_pillar")
+
+[node name="TowerRight" type="CSGBox3D" parent="Level2Water" unique_id=1200000027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 7.75, -25.3)
+use_collision = true
+size = Vector3(0.4, 3.5, 0.4)
+material = SubResource("Mat_L1_pillar")
+
+[node name="LevelSign" type="Label3D" parent="Level2Water" unique_id=1200000028]
+transform = Transform3D(1, 0, 0, 0, 0.643, 0.766, 0, -0.766, 0.643, 0, 6.2, -18.75)
+pixel_size = 0.004
+modulate = Color(0.6, 0.85, 1, 1)
+text = "LEVEL 2 · WATER
+Write 水 to turn the water wheel"
+font_size = 48
+outline_size = 8
+
+[node name="BridgeHint" type="Label3D" parent="Level2Water" unique_id=1200000029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.3, -22)
+pixel_size = 0.0045
+modulate = Color(0.5, 0.95, 1, 1)
+text = "Point at the bridge and teleport across"
+font_size = 40
+outline_size = 10
+
+[node name="Exit" type="Node3D" parent="Level2Water" unique_id=1200000030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -30.5)
+
+[node name="DoorFrame" type="CSGCombiner3D" parent="Level2Water/Exit" unique_id=1200000031]
+use_collision = true
+
+[node name="PostLeft" type="CSGBox3D" parent="Level2Water/Exit/DoorFrame" unique_id=1200000032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.3, 0)
+size = Vector3(0.4, 2.6, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="PostRight" type="CSGBox3D" parent="Level2Water/Exit/DoorFrame" unique_id=1200000033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.3, 0)
+size = Vector3(0.4, 2.6, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="TopFrame" type="CSGBox3D" parent="Level2Water/Exit/DoorFrame" unique_id=1200000034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+size = Vector3(2.3, 0.4, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="Door" type="CSGBox3D" parent="Level2Water/Exit" unique_id=1200000035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+use_collision = true
+size = Vector3(1.5, 2.2, 0.2)
+material = SubResource("Mat_L1_door")
+
+[node name="ExitLabel" type="Label3D" parent="Level2Water/Exit" unique_id=1200000036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0.3)
+pixel_size = 0.004
+text = "EXIT"
+font_size = 64
+
+[node name="ExitArea" type="Marker3D" parent="Level2Water" unique_id=1200000037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -28.5)
+
+[node name="Level3Wood" type="Node3D" parent="." unique_id=1400000002]
+script = ExtResource("26_lvl3")
+
+[node name="UISpot" type="Marker3D" parent="Level3Wood" unique_id=1400000003]
+transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, 0, 7.25, -34.9)
+
+[node name="Floor" type="CSGBox3D" parent="Level3Wood" unique_id=1400000004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -35.5)
+use_collision = true
+size = Vector3(8, 6, 5)
+material = SubResource("Mat_L1_rock")
+
+[node name="FarFloor" type="CSGBox3D" parent="Level3Wood" unique_id=1400000005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -51.5)
+use_collision = true
+size = Vector3(8, 6, 7)
+material = SubResource("Mat_L1_rock")
+
+[node name="LeftWall" type="CSGBox3D" parent="Level3Wood" unique_id=1400000006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 6.5, -44)
+use_collision = true
+size = Vector3(1, 13, 22)
+material = SubResource("Mat_L1_rock")
+
+[node name="RightWall" type="CSGBox3D" parent="Level3Wood" unique_id=1400000007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 6.5, -44)
+use_collision = true
+size = Vector3(1, 13, 22)
+material = SubResource("Mat_L1_rock")
+
+[node name="BackWall" type="CSGBox3D" parent="Level3Wood" unique_id=1400000008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -55.5)
+use_collision = true
+size = Vector3(10, 13, 1)
+material = SubResource("Mat_L1_rock")
+
+[node name="Doorway" type="CSGBox3D" parent="Level3Wood/BackWall" unique_id=1500000001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+operation = 2
+size = Vector3(1.6, 2.6, 2)
+
+[node name="Pit" type="CSGBox3D" parent="Level3Wood" unique_id=1400000009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -43)
+size = Vector3(8, 0.2, 10)
+material = SubResource("Mat_L3_dirt")
+
+[node name="Tree" type="Node3D" parent="Level3Wood" unique_id=1400000010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -43)
+
+[node name="Trunk" type="CSGCylinder3D" parent="Level3Wood/Tree" unique_id=1400000011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+radius = 0.45
+height = 10.0
+sides = 12
+material = SubResource("Mat_L3_bark")
+
+[node name="Top" type="CSGSphere3D" parent="Level3Wood/Tree" unique_id=1400000012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, 0)
+radius = 2.2
+radial_segments = 16
+rings = 8
+material = SubResource("Mat_L3_leaf")
+
+[node name="Branch" type="CSGBox3D" parent="Level3Wood/Tree" unique_id=1400000013]
+transform = Transform3D(0.806, 0, -0.59, 0, 1, 0, 0.59, 0, 0.806, -0.55, 5.75, 0.75)
+size = Vector3(0.22, 0.22, 1.9)
+material = SubResource("Mat_L3_bark")
+
+[node name="Leaf" type="CSGCylinder3D" parent="Level3Wood/Tree" unique_id=1400000014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 5.94, 1.5)
+use_collision = true
+radius = 0.95
+height = 0.12
+sides = 16
+material = SubResource("Mat_L3_leaf")
+
+[node name="Branch2" type="CSGBox3D" parent="Level3Wood/Tree" unique_id=1400000015]
+transform = Transform3D(-0.806, 0, 0.59, 0, 1, 0, -0.59, 0, -0.806, 0.55, 5.75, -0.75)
+size = Vector3(0.22, 0.22, 1.9)
+material = SubResource("Mat_L3_bark")
+
+[node name="Leaf2" type="CSGCylinder3D" parent="Level3Wood/Tree" unique_id=1400000016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 5.94, -1.5)
+use_collision = true
+radius = 0.95
+height = 0.12
+sides = 16
+material = SubResource("Mat_L3_leaf")
+
+[node name="Sign" type="Label3D" parent="Level3Wood" unique_id=1400000017]
+transform = Transform3D(1, 0, 0, 0, 0.643, 0.766, 0, -0.766, 0.643, 0, 6.2, -37.75)
+pixel_size = 0.004
+modulate = Color(0.6, 1, 0.6, 1)
+text = "LEVEL 3 · WOOD
+Write 木 to grow the tree"
+font_size = 48
+outline_size = 8
+
+[node name="Hint" type="Label3D" parent="Level3Wood" unique_id=1400000018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.95, -39)
+pixel_size = 0.0045
+modulate = Color(0.5, 0.95, 1, 1)
+text = "Hop across the leaves"
+font_size = 40
+outline_size = 10
+
+[node name="Exit" type="Node3D" parent="Level3Wood" unique_id=1400000019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -53)
+
+[node name="DoorFrame" type="CSGCombiner3D" parent="Level3Wood/Exit" unique_id=1400000020]
+use_collision = true
+
+[node name="PostLeft" type="CSGBox3D" parent="Level3Wood/Exit/DoorFrame" unique_id=1400000021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.3, 0)
+size = Vector3(0.4, 2.6, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="PostRight" type="CSGBox3D" parent="Level3Wood/Exit/DoorFrame" unique_id=1400000022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.3, 0)
+size = Vector3(0.4, 2.6, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="TopFrame" type="CSGBox3D" parent="Level3Wood/Exit/DoorFrame" unique_id=1400000023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+size = Vector3(2.3, 0.4, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="Door" type="CSGBox3D" parent="Level3Wood/Exit" unique_id=1400000024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+use_collision = true
+size = Vector3(1.5, 2.2, 0.2)
+material = SubResource("Mat_L1_door")
+
+[node name="ExitLabel" type="Label3D" parent="Level3Wood/Exit" unique_id=1400000025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0.3)
+pixel_size = 0.004
+text = "EXIT"
+font_size = 64
+
+[node name="ExitArea" type="Marker3D" parent="Level3Wood" unique_id=1400000026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -51)
+
+[node name="Level4Forge" type="Node3D" parent="." unique_id=1500000002]
+script = ExtResource("27_lvl4")
+
+[node name="UISpot" type="Marker3D" parent="Level4Forge" unique_id=1500000003]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 7.1, -57)
+
+[node name="Floor" type="CSGBox3D" parent="Level4Forge" unique_id=1500000004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -65)
+use_collision = true
+size = Vector3(10, 6, 18)
+material = SubResource("Mat_L1_rock")
+
+[node name="LeftWall" type="CSGBox3D" parent="Level4Forge" unique_id=1500000005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 6.5, -65)
+use_collision = true
+size = Vector3(1, 13, 20)
+material = SubResource("Mat_L1_rock")
+
+[node name="RightWall" type="CSGBox3D" parent="Level4Forge" unique_id=1500000006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 6.5, -65)
+use_collision = true
+size = Vector3(1, 13, 20)
+material = SubResource("Mat_L1_rock")
+
+[node name="BackWall" type="CSGBox3D" parent="Level4Forge" unique_id=1500000007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -74.5)
+use_collision = true
+size = Vector3(12, 13, 1)
+material = SubResource("Mat_L1_rock")
+
+[node name="GateWall" type="CSGBox3D" parent="Level4Forge" unique_id=1500000008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -68)
+use_collision = true
+size = Vector3(10, 13, 1)
+material = SubResource("Mat_L1_rock")
+
+[node name="Opening" type="CSGBox3D" parent="Level4Forge/GateWall" unique_id=1500000009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+operation = 2
+size = Vector3(2.4, 3.4, 2)
+
+[node name="Gate" type="CSGBox3D" parent="Level4Forge" unique_id=1500000010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.55, -68)
+use_collision = true
+size = Vector3(2.3, 3.1, 0.2)
+material = SubResource("Mat_L4_iron")
+
+[node name="Lock" type="CSGBox3D" parent="Level4Forge/Gate" unique_id=1500000011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.15)
+size = Vector3(0.35, 0.4, 0.15)
+material = SubResource("Mat_L4_gold")
+
+[node name="Forge" type="Node3D" parent="Level4Forge" unique_id=1500000012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 6, -62)
+
+[node name="Body" type="CSGBox3D" parent="Level4Forge/Forge" unique_id=1500000013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+use_collision = true
+size = Vector3(1.8, 1.6, 1.6)
+material = SubResource("Mat_L4_soot")
+
+[node name="Mouth" type="CSGBox3D" parent="Level4Forge/Forge/Body" unique_id=1500000014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.5)
+operation = 2
+size = Vector3(1, 0.8, 1)
+
+[node name="Chimney" type="CSGBox3D" parent="Level4Forge/Forge" unique_id=1500000015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -0.3)
+size = Vector3(0.7, 3.5, 0.7)
+material = SubResource("Mat_L4_soot")
+
+[node name="Fire" type="CSGSphere3D" parent="Level4Forge/Forge" unique_id=1500000016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.2)
+radius = 0.35
+material = SubResource("Mat_L4_fire")
+
+[node name="Light" type="OmniLight3D" parent="Level4Forge/Forge/Fire" unique_id=1500000017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.6)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 3.0
+omni_range = 6.0
+
+[node name="Anvil" type="CSGBox3D" parent="Level4Forge" unique_id=1500000018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 6.25, -60.8)
+use_collision = true
+size = Vector3(0.7, 0.5, 0.35)
+material = SubResource("Mat_L4_iron")
+
+[node name="Torches" type="Node3D" parent="Level4Forge" unique_id=1500000019]
+
+[node name="Torch" type="Node3D" parent="Level4Forge/Torches" unique_id=1500000020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, 7.4, -59)
+
+[node name="Stick" type="CSGBox3D" parent="Level4Forge/Torches/Torch" unique_id=1500000021]
+size = Vector3(0.1, 0.6, 0.1)
+material = SubResource("Mat_L3_bark")
+
+[node name="Flame" type="CSGSphere3D" parent="Level4Forge/Torches/Torch" unique_id=1500000022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+radius = 0.13
+radial_segments = 8
+rings = 4
+material = SubResource("Mat_L4_fire")
+
+[node name="Light" type="OmniLight3D" parent="Level4Forge/Torches/Torch/Flame" unique_id=1500000023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.1, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.0
+omni_range = 4.0
+
+[node name="Torch2" type="Node3D" parent="Level4Forge/Torches" unique_id=1500000024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.85, 7.4, -58.5)
+
+[node name="Stick" type="CSGBox3D" parent="Level4Forge/Torches/Torch2" unique_id=1500000025]
+size = Vector3(0.1, 0.6, 0.1)
+material = SubResource("Mat_L3_bark")
+
+[node name="Flame" type="CSGSphere3D" parent="Level4Forge/Torches/Torch2" unique_id=1500000026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+radius = 0.13
+radial_segments = 8
+rings = 4
+material = SubResource("Mat_L4_fire")
+
+[node name="Light" type="OmniLight3D" parent="Level4Forge/Torches/Torch2/Flame" unique_id=1500000027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3000002, 0.099999905, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.0
+omni_range = 4.0
+
+[node name="Torch3" type="Node3D" parent="Level4Forge/Torches" unique_id=1500000028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, 7.4, -65)
+
+[node name="Stick" type="CSGBox3D" parent="Level4Forge/Torches/Torch3" unique_id=1500000029]
+size = Vector3(0.1, 0.6, 0.1)
+material = SubResource("Mat_L3_bark")
+
+[node name="Flame" type="CSGSphere3D" parent="Level4Forge/Torches/Torch3" unique_id=1500000030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+radius = 0.13
+radial_segments = 8
+rings = 4
+material = SubResource("Mat_L4_fire")
+
+[node name="Light" type="OmniLight3D" parent="Level4Forge/Torches/Torch3/Flame" unique_id=1500000031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.1, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.0
+omni_range = 4.0
+
+[node name="Torch4" type="Node3D" parent="Level4Forge/Torches" unique_id=1500000032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.85, 7.4, -66)
+
+[node name="Stick" type="CSGBox3D" parent="Level4Forge/Torches/Torch4" unique_id=1500000033]
+size = Vector3(0.1, 0.6, 0.1)
+material = SubResource("Mat_L3_bark")
+
+[node name="Flame" type="CSGSphere3D" parent="Level4Forge/Torches/Torch4" unique_id=1500000034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+radius = 0.13
+radial_segments = 8
+rings = 4
+material = SubResource("Mat_L4_fire")
+
+[node name="Light" type="OmniLight3D" parent="Level4Forge/Torches/Torch4/Flame" unique_id=1500000035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.1, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.0
+omni_range = 4.0
+
+[node name="Key" type="Node3D" parent="Level4Forge" unique_id=1500000036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 6.65, -61.8)
+
+[node name="Ring" type="CSGTorus3D" parent="Level4Forge/Key" unique_id=1500000037]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.3, 0, 0)
+inner_radius = 0.1
+outer_radius = 0.2
+sides = 12
+material = SubResource("Mat_L4_gold")
+
+[node name="Shaft" type="CSGBox3D" parent="Level4Forge/Key" unique_id=1500000038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0)
+size = Vector3(0.5, 0.06, 0.06)
+material = SubResource("Mat_L4_gold")
+
+[node name="Tooth" type="CSGBox3D" parent="Level4Forge/Key" unique_id=1500000039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.08, 0)
+size = Vector3(0.06, 0.14, 0.06)
+material = SubResource("Mat_L4_gold")
+
+[node name="Sign" type="Label3D" parent="Level4Forge" unique_id=1500000040]
+transform = Transform3D(1, 0, 0, 0, 0.643, 0.766, 0, -0.766, 0.643, 0, 6.2, -59.2)
+pixel_size = 0.004
+modulate = Color(1, 0.75, 0.45, 1)
+text = "LEVEL 4 · THE FORGE
+Write 火 to light the forge"
+font_size = 48
+outline_size = 8
+
+[node name="TheEnd" type="Label3D" parent="Level4Forge" unique_id=1500000041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.2, -73.9)
+modulate = Color(1, 0.85, 0.4, 1)
+text = "YOU MASTERED THE FIVE ELEMENTS
+土  水  木  火  金
+Thanks for playing!"
+font_size = 64
+
+[node name="ExitArea" type="Marker3D" parent="Level4Forge" unique_id=1500000042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -71)
 
 [connection signal="value_changed" from="content/record" to="content/recieve_signals" method="_on_record_value_changed"]
 [connection signal="value_changed" from="content/play" to="content/recieve_signals" method="_on_play_value_changed"]
