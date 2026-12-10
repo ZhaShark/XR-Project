@@ -13,14 +13,15 @@
 [ext_resource type="Script" uid="uid://by434t17106ou" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="11_cvdvv"]
 [ext_resource type="Resource" uid="uid://dhbqusuodrl3r" path="res://addons/hand_pose_detector/poses/fist.tres" id="12_q0m23"]
 [ext_resource type="Script" uid="uid://cmyxeshkakwd8" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="13_da44y"]
-[ext_resource type="PackedScene" uid="uid://du4uq70fwixae" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
+[ext_resource type="PackedScene" uid="uid://l35dyv051vu4" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
 [ext_resource type="PackedScene" uid="uid://cend6ikv2su2t" path="res://hands/tip.tscn" id="15_3gry1"]
-[ext_resource type="PackedScene" uid="uid://dpttsa8o4dxg6" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
+[ext_resource type="PackedScene" uid="uid://bmqbrnfy085dr" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_f4vkd"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
 [ext_resource type="Script" uid="uid://dralaq8yxh8it" path="res://hands/hand_drawing/hand_drawing.gd" id="19_2of5o"]
 [ext_resource type="Script" uid="uid://dflahtic6ucyt" path="res://hands/hand_drawing/element_manager.gd" id="20_a0joh"]
 [ext_resource type="Script" uid="uid://di4s10fu7ggf0" path="res://levels/FingerTeleport.gd" id="21_tele"]
+[ext_resource type="PackedScene" uid="uid://dj75dx8b43gky" path="res://WaterEffects.tscn" id="22_da44y"]
 [ext_resource type="Script" uid="uid://d4nyjj845vec7" path="res://levels/level_1_earth.gd" id="22_lvl1"]
 [ext_resource type="Script" uid="uid://x0htckigjalr" path="res://levels/level_2_water.gd" id="23_lvl2"]
 [ext_resource type="Script" uid="uid://cislvwfuqlvni" path="res://levels/water_target.gd" id="24_wtarget"]
@@ -358,12 +359,12 @@ metadata/_custom_type_script = "uid://8qemx50ogm7m"
 
 [node name="LeftHandHumanoid2" parent="XROrigin3D/left" unique_id=1738900531 instance=ExtResource("14_180pi")]
 
-[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 150273102) index="0" unique_id=47885808]
+[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1781882275) index="0" unique_id=168089125]
 surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
 
-[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 150273102) index="1" unique_id=269424477]
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1781882275) index="1" unique_id=269424477]
 
-[node name="tip5" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 150273102) index="2" unique_id=740102888 instance=ExtResource("15_3gry1")]
+[node name="tip5" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1781882275) index="2" unique_id=740102888 instance=ExtResource("15_3gry1")]
 transform = Transform3D(0.01489234, 0.39270008, 0.919546, -0.9930924, 0.11285266, -0.03211129, -0.11638325, -0.91271573, 0.39166808, -0.01110013, 0.04294307, -0.17161417)
 bone_name = "LeftIndexTip"
 bone_idx = 9
@@ -394,7 +395,7 @@ metadata/_custom_type_script = "uid://8qemx50ogm7m"
 
 [node name="RightHandHumanoid2" parent="XROrigin3D/right" unique_id=1270115842 instance=ExtResource("16_n6pw6")]
 
-[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 1885263796) index="0" unique_id=1906469677]
+[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 1957574224) index="0" unique_id=261426182]
 bones/0/position = Vector3(-0.009999533, 0.020026566, 3.5932288e-05)
 bones/0/rotation = Quaternion(0.15032642, 0.82222533, -0.41320056, -0.36140388)
 bones/0/scale = Vector3(0.99999976, 0.9999999, 0.9999999)
@@ -408,7 +409,7 @@ bones/13/scale = Vector3(1, 1.0000002, 1.0000001)
 [node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="0" unique_id=514983887]
 hand_tracker = &"/user/hand_tracker/right"
 
-[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=1857489177]
+[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=2070582841]
 surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
 
 [node name="tip5" type="BoneAttachment3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="2" unique_id=732703088]
@@ -545,10 +546,12 @@ tutorial_label = NodePath("../UIAnchor/TutorialLabel")
 stroke_guide = NodePath("../UIAnchor/StrokeGuide")
 xr_camera = NodePath("../XROrigin3D/XRCamera3D")
 
-[node name="ElementManager" type="Node3D" parent="." unique_id=913247659 node_paths=PackedStringArray("xr_camera", "hand_drawing")]
+[node name="ElementManager" type="Node3D" parent="." unique_id=913247659 node_paths=PackedStringArray("xr_camera", "xr_origin", "hand_drawing")]
 script = ExtResource("20_a0joh")
 xr_camera = NodePath("../XROrigin3D/XRCamera3D")
+xr_origin = NodePath("../XROrigin3D")
 hand_drawing = NodePath("../HandDrawing")
+water_ball_scene = ExtResource("22_da44y")
 
 [node name="Level1Earth" type="Node3D" parent="." unique_id=505909410]
 script = ExtResource("22_lvl1")

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dj75dx8b43gky"]
 
+[ext_resource type="Script" uid="uid://cka37ek4em37c" path="res://WaterEffects.gd" id="1_lepbo"]
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_kina7"]
 radius = 0.15
 
@@ -8,6 +10,7 @@ radius = 0.15
 height = 0.3
 
 [node name="WaterEffects" type="Area3D" unique_id=2051232995]
+script = ExtResource("1_lepbo")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1039675906]
 shape = SubResource("SphereShape3D_kina7")

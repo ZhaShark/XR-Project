@@ -1,21 +1,21 @@
-
 extends Area3D
 
 @export var speed: float = 5.0
 @export var lifetime: float = 3.0
+@export var collision_delay: float = 0.15
 
 var direction: Vector3 = Vector3.FORWARD
 var timer: float = 0.0
+var collision_timer: float = 0.0
 
 
 func _ready():
-	
+
 	var material = StandardMaterial3D.new()
 	material.albedo_color = Color(0.0, 0.35, 1.0)
 
 	$WaterShape.material_override = material
 
-	# particles effect
 	var particles = $WaterEffects
 	particles.amount = 20
 	particles.lifetime = 0.4
@@ -46,28 +46,40 @@ func _ready():
 
 
 func launch(start_position: Vector3, aim_direction: Vector3):
+
 	global_position = start_position
 	direction = aim_direction.normalized()
+
 	timer = 0.0
+	collision_timer = 0.0
 
 
 func _physics_process(delta):
+
 	global_position += direction * speed * delta
 
 	timer += delta
+	collision_timer += delta
+
 	if timer >= lifetime:
 		queue_free()
 
 
 func _on_body_entered(body: Node3D):
+
+	if collision_timer < collision_delay:
+		return
+
 	if body.has_method("destroy_by_water"):
 		body.destroy_by_water()
-
-	queue_free()
+		queue_free()
 
 
 func _on_area_entered(area: Area3D):
+
+	if collision_timer < collision_delay:
+		return
+
 	if area.has_method("destroy_by_water"):
 		area.destroy_by_water()
-
-	queue_free()
+		queue_free()

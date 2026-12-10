@@ -1,13 +1,23 @@
+
 extends Node3D
 
 @export var xr_camera: XRCamera3D
+@export var xr_origin: XROrigin3D
 @export var hand_drawing: Node3D
+@export var water_ball_scene: PackedScene
 
 @export var spawn_distance: float = 1.2
+@export var open_hand_ratio_threshold: float = 0.80
+@export var shoot_cooldown: float = 0.5
 
 var current_element: Node3D
+var current_character: String = ""
+
 var float_time: float = 0.0
 var base_position: Vector3
+
+var was_hand_open: bool = false
+var shoot_cooldown_timer: float = 0.0
 
 
 func _ready():
@@ -23,6 +33,7 @@ func _ready():
 			"drawing_cleared",
 			clear_element
 		)
+
 
 func _process(delta):
 
@@ -41,6 +52,152 @@ func _process(delta):
 			)
 		)
 
+	if shoot_cooldown_timer > 0.0:
+		shoot_cooldown_timer -= delta
+
+	check_left_hand_open()
+
+
+func finger_extension_ratio(
+	tracker: XRHandTracker,
+	base_joint: int,
+	proximal_joint: int,
+	intermediate_joint: int,
+	distal_joint: int,
+	tip_joint: int
+) -> float:
+
+	var p0 = tracker.get_hand_joint_transform(base_joint).origin
+	var p1 = tracker.get_hand_joint_transform(proximal_joint).origin
+	var p2 = tracker.get_hand_joint_transform(intermediate_joint).origin
+	var p3 = tracker.get_hand_joint_transform(distal_joint).origin
+	var p4 = tracker.get_hand_joint_transform(tip_joint).origin
+
+	var total_length = (
+		p0.distance_to(p1)
+		+ p1.distance_to(p2)
+		+ p2.distance_to(p3)
+		+ p3.distance_to(p4)
+	)
+
+	if total_length <= 0.0001:
+		return 0.0
+
+	return p0.distance_to(p4) / total_length
+
+
+func check_left_hand_open():
+
+	var tracker = XRServer.get_tracker(
+		"/user/hand_tracker/left"
+	) as XRHandTracker
+
+	if tracker == null or not tracker.has_tracking_data:
+		was_hand_open = false
+		return
+
+	var index_ratio = finger_extension_ratio(
+		tracker,
+		XRHandTracker.HAND_JOINT_INDEX_FINGER_METACARPAL,
+		XRHandTracker.HAND_JOINT_INDEX_FINGER_PHALANX_PROXIMAL,
+		XRHandTracker.HAND_JOINT_INDEX_FINGER_PHALANX_INTERMEDIATE,
+		XRHandTracker.HAND_JOINT_INDEX_FINGER_PHALANX_DISTAL,
+		XRHandTracker.HAND_JOINT_INDEX_FINGER_TIP
+	)
+
+	var middle_ratio = finger_extension_ratio(
+		tracker,
+		XRHandTracker.HAND_JOINT_MIDDLE_FINGER_METACARPAL,
+		XRHandTracker.HAND_JOINT_MIDDLE_FINGER_PHALANX_PROXIMAL,
+		XRHandTracker.HAND_JOINT_MIDDLE_FINGER_PHALANX_INTERMEDIATE,
+		XRHandTracker.HAND_JOINT_MIDDLE_FINGER_PHALANX_DISTAL,
+		XRHandTracker.HAND_JOINT_MIDDLE_FINGER_TIP
+	)
+
+	var ring_ratio = finger_extension_ratio(
+		tracker,
+		XRHandTracker.HAND_JOINT_RING_FINGER_METACARPAL,
+		XRHandTracker.HAND_JOINT_RING_FINGER_PHALANX_PROXIMAL,
+		XRHandTracker.HAND_JOINT_RING_FINGER_PHALANX_INTERMEDIATE,
+		XRHandTracker.HAND_JOINT_RING_FINGER_PHALANX_DISTAL,
+		XRHandTracker.HAND_JOINT_RING_FINGER_TIP
+	)
+
+	var pinky_ratio = finger_extension_ratio(
+		tracker,
+		XRHandTracker.HAND_JOINT_PINKY_FINGER_METACARPAL,
+		XRHandTracker.HAND_JOINT_PINKY_FINGER_PHALANX_PROXIMAL,
+		XRHandTracker.HAND_JOINT_PINKY_FINGER_PHALANX_INTERMEDIATE,
+		XRHandTracker.HAND_JOINT_PINKY_FINGER_PHALANX_DISTAL,
+		XRHandTracker.HAND_JOINT_PINKY_FINGER_TIP
+	)
+
+	var extended_fingers = 0
+
+	if index_ratio > open_hand_ratio_threshold:
+		extended_fingers += 1
+
+	if middle_ratio > open_hand_ratio_threshold:
+		extended_fingers += 1
+
+	if ring_ratio > open_hand_ratio_threshold:
+		extended_fingers += 1
+
+	if pinky_ratio > open_hand_ratio_threshold:
+		extended_fingers += 1
+
+	var is_open = extended_fingers >= 3
+
+	if is_open and not was_hand_open:
+
+		print("LEFT HAND OPEN")
+		print("Extended fingers: ", extended_fingers)
+		print("Current element: ", current_character)
+
+		if current_character == "水":
+
+			if shoot_cooldown_timer <= 0.0:
+
+				var palm = tracker.get_hand_joint_transform(
+					XRHandTracker.HAND_JOINT_PALM
+				).origin
+
+				var palm_position = xr_origin.to_global(palm)
+
+				shoot_water_ball(palm_position)
+
+				shoot_cooldown_timer = shoot_cooldown
+
+	was_hand_open = is_open
+
+
+func shoot_water_ball(hand_position: Vector3):
+
+	if water_ball_scene == null:
+		print("WaterBall scene is not assigned!")
+		return
+
+	if xr_camera == null:
+		return
+
+	var direction = (
+		-xr_camera.global_transform.basis.z
+	).normalized()
+
+	var water_ball = water_ball_scene.instantiate() as Area3D
+
+	if water_ball == null:
+		return
+
+	add_child(water_ball)
+
+	water_ball.call(
+		"launch",
+		hand_position + direction * 0.12,
+		direction
+	)
+
+	print("WATER BALL SHOT!")
 
 
 func spawn_element(
@@ -50,6 +207,9 @@ func spawn_element(
 
 	if xr_camera == null:
 		return
+
+	current_character = character
+	was_hand_open = false
 
 	if is_instance_valid(current_element):
 		current_element.queue_free()
@@ -75,10 +235,12 @@ func spawn_element(
 
 		"土":
 			create_earth()
-			
+
 	base_position = current_element.global_position
 	float_time = 0.0
+
 	play_spawn_animation()
+
 	print("Element spawned: ", character)
 
 
@@ -107,7 +269,6 @@ func add_mesh(
 	instance.position = pos
 
 	return instance
-
 
 
 func create_metal():
@@ -145,8 +306,6 @@ func create_metal():
 		Vector3.UP, Vector3.ZERO,
 		180.0, 0.12, 0.006
 	)
-
-
 
 
 func create_wood():
@@ -197,7 +356,6 @@ func create_wood():
 		Vector3.UP, Vector3(0, -0.08, 0),
 		120.0, 0.15, 0.008
 	)
-
 
 
 func create_water():
@@ -286,7 +444,6 @@ func create_fire():
 	)
 
 
-
 func create_earth():
 
 	var rock = SphereMesh.new()
@@ -337,6 +494,7 @@ func create_earth():
 		180.0, 0.1, 0.012
 	)
 
+
 func play_spawn_animation():
 
 	current_element.scale = Vector3.ONE * 0.01
@@ -353,8 +511,12 @@ func play_spawn_animation():
 	).set_ease(
 		Tween.EASE_OUT
 	)
-	
+
+
 func clear_element():
+
+	current_character = ""
+	was_hand_open = false
 
 	if is_instance_valid(current_element):
 		current_element.queue_free()
