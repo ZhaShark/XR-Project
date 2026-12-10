@@ -15,6 +15,7 @@ func _ready():
 	tree.scale = Vector3.ONE * 0.05
 	$Tree/Leaf.collision_layer = 0
 	$Tree/Leaf2.collision_layer = 0
+	$Tree/Leaf3.collision_layer = 0
 	$Hint.hide()
 	drawing.character_recognized.connect(_on_drawn)
 
@@ -40,5 +41,6 @@ func _on_drawn(character, _pos):
 	t.tween_callback(func():
 		$Tree/Leaf.collision_layer = 1
 		$Tree/Leaf2.collision_layer = 1
+		$Tree/Leaf3.collision_layer = 1
 		$Hint.show()
 	)

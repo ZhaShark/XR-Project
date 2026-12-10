@@ -1,5 +1,4 @@
 extends Node3D
-# Level 2 - Water: write 水, the water ball hits the water tank, the wheel turns, the bridge drops.
 
 @onready var drawing = $"../HandDrawing"
 @onready var cam = $"../XROrigin3D/XRCamera3D"

@@ -5,7 +5,7 @@ extends Node3D
 @onready var cam = $"../XROrigin3D/XRCamera3D"
 @onready var ui = $"../UIAnchor"
 @onready var gate = $Gate
-@onready var key = $Key
+@onready var key = $Key 
 
 var started = false
 var lit = false
@@ -74,5 +74,5 @@ func forge_key():
 	t.tween_property(key, "global_position", $Gate/Lock.global_position + Vector3(0, 0, 0.2), 2.0).set_trans(Tween.TRANS_SINE)
 	t.tween_property(key, "rotation:z", PI / 2, 0.5)
 	t.tween_callback(key.hide)
-	t.tween_property(gate, "position:y", gate.position.y + 3.2, 2.0).set_trans(Tween.TRANS_SINE)
+	t.tween_property(gate, "position:y", gate.position.y + 3.5, 2.0).set_trans(Tween.TRANS_SINE)
 	t.tween_callback(func(): $Sign.text = "The gate is open!")
