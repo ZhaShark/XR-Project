@@ -32,6 +32,8 @@ func _on_drawn(character, _pos):
 	if solved or character != "土":
 		return
 	solved = true
+	$EarthPillar/StoneSound.pitch_scale = 0.58
+	$EarthPillar/StoneSound.play()
 	var t = create_tween()
 	t.tween_property(pillar, "position:y", 3.0, 3.0).set_trans(Tween.TRANS_SINE)
 	t.tween_callback(func():

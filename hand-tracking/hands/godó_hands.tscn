@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://cislvwfuqlvni" path="res://levels/water_target.gd" id="24_wtarget"]
 [ext_resource type="Script" uid="uid://bahm4on0q88hv" path="res://levels/level_3_wood.gd" id="26_lvl3"]
 [ext_resource type="Script" uid="uid://cx25m60slbev4" path="res://levels/level_4_forge.gd" id="27_lvl4"]
+[ext_resource type="AudioStream" uid="uid://7u61a7xft61q" path="res://Audio/moving-stone.mp3" id="28_stone"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_cvdvv")
@@ -612,6 +613,11 @@ pixel_size = 0.004
 modulate = Color(1, 0.75, 0.3, 1)
 text = "土"
 font_size = 96
+
+[node name="StoneSound" type="AudioStreamPlayer3D" parent="Level1Earth/EarthPillar" unique_id=1600000001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+stream = ExtResource("28_stone")
+unit_size = 15.0
 
 [node name="ChasmSign" type="Label3D" parent="Level1Earth" unique_id=1100000012]
 transform = Transform3D(1, 0, 0, 0, 0.643, 0.766, 0, -0.766, 0.643, 0, 6.15, -0.85)
