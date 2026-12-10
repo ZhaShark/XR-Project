@@ -1,0 +1,1303 @@
+[gd_scene format=3 uid="uid://yy16rpwuvkb"]
+
+[ext_resource type="PackedScene" uid="uid://2i1nqhynnlm0" path="res://hands/button.tscn" id="1_246bf"]
+[ext_resource type="PackedScene" uid="uid://cf4fvq6d5wdue" path="res://hands/label.tscn" id="2_2of5o"]
+[ext_resource type="Script" uid="uid://dpam5xwxbmwcv" path="res://hands/recieve_signals.gd" id="3_a0joh"]
+[ext_resource type="PackedScene" uid="uid://bo3p0qs3gk7ji" path="res://hands/analog.tscn" id="4_7x46j"]
+[ext_resource type="PackedScene" uid="uid://gv263vu7wvna" path="res://hands/godot_plushy.tscn" id="5_rno2n"]
+[ext_resource type="Script" uid="uid://ox8smfnahvcm" path="res://hands/xr_camera_3d.gd" id="6_i4n1a"]
+[ext_resource type="Script" uid="uid://e0tg3ajyvad4" path="res://hands/hand.gd" id="7_2sspw"]
+[ext_resource type="Script" uid="uid://muj58x3jqroj" path="res://addons/hand_pose_detector/hand_pose_detector.gd" id="8_osuj2"]
+[ext_resource type="Resource" uid="uid://ckjd0xa2a240p" path="res://addons/hand_pose_detector/poses/standard_pose_set.tres" id="9_x7nt5"]
+[ext_resource type="Script" uid="uid://8qemx50ogm7m" path="res://addons/hand_pose_detector/hand_pose_controller.gd" id="10_g5fh6"]
+[ext_resource type="Script" uid="uid://by434t17106ou" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="11_cvdvv"]
+[ext_resource type="Resource" uid="uid://dhbqusuodrl3r" path="res://addons/hand_pose_detector/poses/fist.tres" id="12_q0m23"]
+[ext_resource type="Script" uid="uid://cmyxeshkakwd8" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="13_da44y"]
+[ext_resource type="PackedScene" uid="uid://du4uq70fwixae" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
+[ext_resource type="PackedScene" uid="uid://cend6ikv2su2t" path="res://hands/tip.tscn" id="15_3gry1"]
+[ext_resource type="PackedScene" uid="uid://dpttsa8o4dxg6" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
+[ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_f4vkd"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
+[ext_resource type="Script" uid="uid://dralaq8yxh8it" path="res://hands/hand_drawing/hand_drawing.gd" id="19_2of5o"]
+[ext_resource type="Script" uid="uid://dflahtic6ucyt" path="res://hands/hand_drawing/element_manager.gd" id="20_a0joh"]
+[ext_resource type="Script" uid="uid://di4s10fu7ggf0" path="res://levels/FingerTeleport.gd" id="21_tele"]
+[ext_resource type="PackedScene" uid="uid://dj75dx8b43gky" path="res://WaterEffects.tscn" id="22_da44y"]
+[ext_resource type="Script" uid="uid://d4nyjj845vec7" path="res://levels/level_1_earth.gd" id="22_lvl1"]
+[ext_resource type="PackedScene" uid="uid://cunjgwlqt6vfb" path="res://FireEffect.tscn" id="23_180pi"]
+[ext_resource type="Script" uid="uid://x0htckigjalr" path="res://levels/level_2_water.gd" id="23_lvl2"]
+[ext_resource type="Script" uid="uid://cislvwfuqlvni" path="res://levels/water_target.gd" id="24_wtarget"]
+[ext_resource type="Script" uid="uid://bahm4on0q88hv" path="res://levels/level_3_wood.gd" id="26_lvl3"]
+[ext_resource type="Script" uid="uid://cx25m60slbev4" path="res://levels/level_4_forge.gd" id="27_lvl4"]
+[ext_resource type="AudioStream" uid="uid://7u61a7xft61q" path="res://Audio/moving-stone.mp3" id="28_stone"]
+[ext_resource type="AudioStream" uid="uid://cr72p7c8kdxhr" path="res://Audio/wood-creaking.mp3" id="29_creak"]
+[ext_resource type="AudioStream" uid="uid://bcrs3pr3nldme" path="res://Audio/TreeSoundImpact.mp3" id="30_tree"]
+[ext_resource type="Script" uid="uid://4dovadc81jaj" path="res://hands/fire_target.gd" id="32_3gry1"]
+
+[sub_resource type="Resource" id="Resource_c8e3v"]
+script = ExtResource("11_cvdvv")
+pose = ExtResource("12_q0m23")
+action_type = 1
+action_name = "grip"
+metadata/_custom_type_script = "uid://by434t17106ou"
+
+[sub_resource type="Resource" id="Resource_ex01c"]
+script = ExtResource("13_da44y")
+actions = Array[ExtResource("11_cvdvv")]([SubResource("Resource_c8e3v")])
+metadata/_custom_type_script = "uid://cmyxeshkakwd8"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b7nf6"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.16078432)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ieg28"]
+radius = 0.02
+height = 0.04
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p0kt0"]
+radius = 0.02
+height = 0.04
+
+[sub_resource type="GDScript" id="GDScript_g7r8d"]
+script/source = "extends StaticBody3D
+
+@onready var label: Label3D = $Label3D
+
+func setup_scene(entity: OpenXRFbSpatialEntity) -> void:
+	var semantic_labels: PackedStringArray = entity.get_semantic_labels()
+
+	var collision_shape = entity.create_collision_shape()
+	if collision_shape:
+		add_child(collision_shape)
+
+	var mesh_instance = entity.create_mesh_instance()
+	if mesh_instance:
+		add_child(mesh_instance)
+"
+
+[sub_resource type="PackedScene" id="PackedScene_bg7yy"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [PackedInt32Array()],
+"names": PackedStringArray("SceneAnchor", "StaticBody3D", "script", "Label3D", "Label3D"),
+"node_count": 2,
+"node_ids": PackedInt32Array(0, 0),
+"node_paths": [NodePath(".")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 1, 2, 0, 0, 1073741824, 0, 4, 3, -1, 0, 0),
+"variants": [SubResource("GDScript_g7r8d")],
+"version": 3
+}
+
+[sub_resource type="GDScript" id="GDScript_88ywl"]
+script/source = "extends Node3D
+
+const WIREFRAME_MATERIAL: Material = preload(\"res://assets/wireframe-material.tres\")
+
+@onready var static_body: StaticBody3D = $StaticBody3D
+
+var mesh_instance: MeshInstance3D
+
+
+func setup_scene(entity: OpenXRFbSpatialEntity) -> void:
+	var collision_shape = entity.create_collision_shape()
+	if collision_shape:
+		static_body.add_child(collision_shape)
+
+	#mesh_instance = entity.create_mesh_instance()
+	#if mesh_instance:
+	#	mesh_instance.set_surface_override_material(0, WIREFRAME_MATERIAL)
+	#	add_child(mesh_instance)
+
+	# Calling entity.create_mesh_instance() works, however, our wireframe shader only
+	# works right if vertices aren't shared among multiple triangles, so we have to
+	# process the mesh data to ensure that.
+	#var mesh_array: Array = entity.get_triangle_mesh()
+	#if not mesh_array.is_empty():
+		#mesh_instance = MeshInstance3D.new()
+#
+		#var vertices := PackedVector3Array()
+		#vertices.resize(mesh_array[Mesh.ARRAY_INDEX].size())
+		#for i in range(mesh_array[Mesh.ARRAY_INDEX].size()):
+			#vertices[i] = mesh_array[Mesh.ARRAY_VERTEX][mesh_array[Mesh.ARRAY_INDEX][i]]
+#
+		#mesh_array[Mesh.ARRAY_VERTEX] = vertices
+		#mesh_array[Mesh.ARRAY_INDEX] = null
+#
+		#var mesh := ArrayMesh.new()
+		#mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh_array)
+		#mesh_instance.mesh = mesh
+#
+		#mesh_instance.set_surface_override_material(0, WIREFRAME_MATERIAL)
+		#add_child(mesh_instance)
+"
+
+[sub_resource type="PackedScene" id="PackedScene_64m4s"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [PackedInt32Array()],
+"names": PackedStringArray("SceneGlobalMesh", "Node3D", "script", "StaticBody3D", "StaticBody3D", "collision_layer"),
+"node_count": 2,
+"node_ids": PackedInt32Array(0, 0),
+"node_paths": [NodePath(".")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 1, 2, 0, 0, 1073741824, 0, 4, 3, -1, 1, 5, 1, 0),
+"variants": [SubResource("GDScript_88ywl"), 2],
+"version": 3
+}
+
+[sub_resource type="StandardMaterial3D" id="Mat_L1_teleport"]
+shading_mode = 0
+albedo_color = Color(0.3, 0.9, 1, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_L1_teleport"]
+material = SubResource("Mat_L1_teleport")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.01
+
+[sub_resource type="GDScript" id="GDScript_6uc5y"]
+script/source = "extends Node
+
+var xr_interface: XRInterface
+@onready var environment:Environment = $\"../WorldEnvironment\".environment
+
+func recenter():
+	$\"../XROrigin3D/XRCamera3D\".center()
+	pass
+
+func enable_passthrough() -> bool:
+	if xr_interface and xr_interface.is_passthrough_supported():		
+		return xr_interface.start_passthrough()
+	else:
+		var modes = xr_interface.get_supported_environment_blend_modes()
+		if xr_interface.XR_ENV_BLEND_MODE_ALPHA_BLEND in modes:
+			xr_interface.set_environment_blend_mode(xr_interface.XR_ENV_BLEND_MODE_ALPHA_BLEND)
+			return true
+		else:
+			return false
+			
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	xr_interface = XRServer.primary_interface	
+	if xr_interface and xr_interface.is_initialized():
+		print(\"OpenXR initialised successfully\")
+
+		# Turn off v-sync!
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+
+		# Change our main viewport to output to the HMD
+		get_viewport().use_xr = true
+		enable_passthrough()	
+		xr_interface.pose_recentered.connect(recenter)
+	pass # Replace with function body.
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+	
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m2llr"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_00q4b"]
+size = Vector2(100, 100)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_307sh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_dusk"]
+sky_top_color = Color(0.07, 0.09, 0.23, 1)
+sky_horizon_color = Color(0.42, 0.3, 0.38, 1)
+sky_curve = 0.2
+ground_bottom_color = Color(0.05, 0.045, 0.05, 1)
+ground_horizon_color = Color(0.3, 0.24, 0.27, 1)
+
+[sub_resource type="Sky" id="Sky_dusk"]
+sky_material = SubResource("SkyMat_dusk")
+
+[sub_resource type="Environment" id="Environment_c4jos"]
+background_mode = 2
+sky = SubResource("Sky_dusk")
+ambient_light_source = 2
+ambient_light_color = Color(0.56, 0.54, 0.64, 1)
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.36, 0.27, 0.34, 1)
+fog_density = 0.012
+fog_sky_affect = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_L1_rock"]
+albedo_color = Color(0.42, 0.36, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L1_chasm"]
+albedo_color = Color(0.1, 0.08, 0.07, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L1_pillar"]
+albedo_color = Color(0.62, 0.5, 0.34, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_L1_door"]
+albedo_color = Color(0.36, 0.22, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L2_water"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.2, 0.55, 1, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L2_wood"]
+albedo_color = Color(0.45, 0.3, 0.16, 1)
+roughness = 0.9
+
+[sub_resource type="SphereShape3D" id="Shape_L2_target"]
+radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_L3_dirt"]
+albedo_color = Color(0.2, 0.15, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L3_bark"]
+albedo_color = Color(0.35, 0.22, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L3_leaf"]
+albedo_color = Color(0.25, 0.6, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L4_iron"]
+albedo_color = Color(0.4, 0.42, 0.45, 1)
+metallic = 0.8
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_L4_gold"]
+albedo_color = Color(1, 0.8, 0.2, 1)
+metallic = 1.0
+roughness = 0.3
+emission_enabled = true
+emission = Color(1, 0.7, 0.1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_L4_soot"]
+albedo_color = Color(0.18, 0.16, 0.15, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kina7"]
+size = Vector3(1.0671387, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_L4_fire"]
+albedo_color = Color(1, 0.5, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.45, 0.08, 1)
+emission_energy_multiplier = 3.0
+
+[node name="root" type="Node3D" unique_id=1496378130]
+
+[node name="content" type="Node3D" parent="." unique_id=351446812]
+visible = false
+
+[node name="record" parent="content" unique_id=1603534657 instance=ExtResource("1_246bf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59329855, 0.38707995, -0.49527264)
+behavior = 1
+
+[node name="label7" parent="content" unique_id=1033122597 instance=ExtResource("2_2of5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59707594, 0.30735976, -0.49527264)
+text = "RECORD"
+horizontal_alignment = 1
+
+[node name="play" parent="content" unique_id=819150630 instance=ExtResource("1_246bf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74835205, 0.38707995, -0.49527264)
+
+[node name="label8" parent="content" unique_id=661259583 instance=ExtResource("2_2of5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75212944, 0.30735976, -0.49527264)
+text = "PLAY"
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="content" unique_id=1727792791]
+
+[node name="recieve_signals" type="Node" parent="content" unique_id=624172061]
+script = ExtResource("3_a0joh")
+
+[node name="analog" parent="content" unique_id=161052755 instance=ExtResource("4_7x46j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23705852, -0.0046572834, -0.49118236)
+
+[node name="godot_plushy" parent="content" unique_id=1896223643 instance=ExtResource("5_rno2n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019337118, 0.19271566, -0.49581215)
+
+[node name="on_off" parent="content" unique_id=1119412009 instance=ExtResource("1_246bf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35073173, 0, -0.48942775)
+
+[node name="toggle" parent="content" unique_id=393092532 instance=ExtResource("1_246bf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026131094, 0, -0.48065484)
+behavior = 1
+
+[node name="label" parent="content" unique_id=427717679 instance=ExtResource("2_2of5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35123777, -0.052661713, -0.49143922)
+text = "Godó HANDs"
+horizontal_alignment = 1
+
+[node name="label4" parent="content" unique_id=258155036 instance=ExtResource("2_2of5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35123777, 0.06802264, -0.49143922)
+text = "ON/OFF"
+horizontal_alignment = 1
+
+[node name="label5" parent="content" unique_id=514401683 instance=ExtResource("2_2of5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019355774, 0.06802264, -0.49143922)
+text = "TOGGLE"
+horizontal_alignment = 1
+
+[node name="label2" parent="content" unique_id=1649182291 instance=ExtResource("2_2of5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026083082, -0.05301775, -0.4913038)
+text = "Godó HANDs"
+horizontal_alignment = 1
+
+[node name="label3" parent="content" unique_id=989036658 instance=ExtResource("2_2of5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3963589, 0.2808963, -0.49108338)
+text = "Godó HANDs"
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 1.2)
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1130441161 node_paths=PackedStringArray("spawn_in_front")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.10548, 0)
+near = 0.001
+script = ExtResource("6_i4n1a")
+spawn_in_front = NodePath("../../CenterDummy")
+
+[node name="AudioListener3D" type="AudioListener3D" parent="XROrigin3D/XRCamera3D" unique_id=2071563029]
+current = true
+
+[node name="left" type="XRNode3D" parent="XROrigin3D" unique_id=857214756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28372958, 0.03631089, 0)
+tracker = &"/user/hand_tracker/left"
+show_when_tracked = true
+script = ExtResource("7_2sspw")
+
+[node name="HandPoseDetector" type="Node" parent="XROrigin3D/left" unique_id=1832235387]
+script = ExtResource("8_osuj2")
+hand_pose_set = ExtResource("9_x7nt5")
+
+[node name="HandPoseController" type="Node" parent="XROrigin3D/left" unique_id=145814951]
+script = ExtResource("10_g5fh6")
+controller_pose_type = 2
+controller_action_map = SubResource("Resource_ex01c")
+hand_pose_set = ExtResource("9_x7nt5")
+metadata/_custom_type_script = "uid://8qemx50ogm7m"
+
+[node name="LeftHandHumanoid2" parent="XROrigin3D/left" unique_id=1738900531 instance=ExtResource("14_180pi")]
+
+[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 150273102) index="0" unique_id=47885808]
+surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 150273102) index="1" unique_id=269424477]
+
+[node name="tip5" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 150273102) index="2" unique_id=740102888 instance=ExtResource("15_3gry1")]
+transform = Transform3D(0.01489234, 0.39270008, 0.919546, -0.9930924, 0.11285266, -0.03211129, -0.11638325, -0.91271573, 0.39166808, -0.01110013, 0.04294307, -0.17161417)
+bone_name = "LeftIndexTip"
+bone_idx = 9
+
+[node name="right_hand" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D/tip5" index="0" unique_id=1362912656]
+transform = Transform3D(1, 0, -3.7252903e-09, 0, 1.0000002, -2.9802322e-08, 0, -2.9802322e-08, 1.0000005, 0.0037370138, -0.0004246682, 0.00012084842)
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D/tip5" unique_id=327108641]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D/tip5/CharacterBody3D" unique_id=145019174]
+transform = Transform3D(-3.7252903e-08, 0, 1, 2.9802322e-08, 1.0000002, 0, -1.0000005, -5.9604645e-08, -4.4703484e-08, 0.003736999, -0.010424666, 0.00012084842)
+shape = SubResource("CapsuleShape3D_ieg28")
+
+[node name="right" type="XRNode3D" parent="XROrigin3D" unique_id=1332199885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.382, 0, 0)
+tracker = &"/user/hand_tracker/right"
+show_when_tracked = true
+script = ExtResource("7_2sspw")
+
+[node name="HandPoseController" type="Node" parent="XROrigin3D/right" unique_id=155169688]
+script = ExtResource("10_g5fh6")
+controller_tracker_name = "/user/hand_pose_controller/right"
+controller_pose_type = 2
+controller_action_map = SubResource("Resource_ex01c")
+hand_tracker_name = "/user/hand_tracker/right"
+hand_pose_set = ExtResource("9_x7nt5")
+metadata/_custom_type_script = "uid://8qemx50ogm7m"
+
+[node name="RightHandHumanoid2" parent="XROrigin3D/right" unique_id=1270115842 instance=ExtResource("16_n6pw6")]
+
+[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 1885263796) index="0" unique_id=1906469677]
+bones/0/position = Vector3(-0.009999533, 0.020026566, 3.5932288e-05)
+bones/0/rotation = Quaternion(0.15032642, 0.82222533, -0.41320056, -0.36140388)
+bones/0/scale = Vector3(0.99999976, 0.9999999, 0.9999999)
+bones/9/position = Vector3(-0.0144017115, -0.18588886, 0.055714846)
+bones/9/rotation = Quaternion(0.029629126, 0.7843349, -0.44617033, 0.42996845)
+bones/9/scale = Vector3(1, 1.0000001, 1.0000002)
+bones/13/position = Vector3(-0.014042869, -0.15854816, 0.04854116)
+bones/13/rotation = Quaternion(0.12692279, 0.7842564, -0.48233, 0.36903968)
+bones/13/scale = Vector3(1, 1.0000002, 1.0000001)
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="0" unique_id=514983887]
+hand_tracker = &"/user/hand_tracker/right"
+
+[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=1857489177]
+surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
+
+[node name="tip5" type="BoneAttachment3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="2" unique_id=732703088]
+transform = Transform3D(0.9999999, 4.4703484e-07, 1.4901161e-07, -1.1920929e-07, 0.9999999, 2.682209e-07, -1.3411045e-07, -1.4901161e-08, 1.0000002, 0, 0, 1.4901161e-08)
+bone_name = "RightIndexTip"
+bone_idx = 9
+
+[node name="right_hand" type="Area3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D/tip5" unique_id=1248967195 groups=["finger_tip"]]
+transform = Transform3D(1, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000004, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D/tip5/right_hand" unique_id=734859244]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.018, 0)
+shape = SubResource("CapsuleShape3D_p0kt0")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D/tip5" unique_id=1698524482]
+transform = Transform3D(1, 2.2204441e-15, 0, 4.440892e-16, 1, 0, 0, -8.881784e-16, 1, 0, 0, 0)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D/tip5/CharacterBody3D" unique_id=330320486]
+transform = Transform3D(-3.7252903e-08, 0, 1, 2.9802322e-08, 1.0000002, 0, -1.0000005, -5.9604645e-08, -4.4703484e-08, 0.003736999, -0.010424666, 0.00012084842)
+shape = SubResource("CapsuleShape3D_ieg28")
+
+[node name="HandPoseDetector" parent="XROrigin3D/right" unique_id=1275132854 instance=ExtResource("17_f4vkd")]
+hand_tracker_name = "/user/hand_tracker/right"
+hand_pose_set = ExtResource("9_x7nt5")
+
+[node name="left_controller" type="XRController3D" parent="XROrigin3D" unique_id=302286056]
+tracker = &"/user/hand_pose_controller/left"
+
+[node name="FunctionPickup" parent="XROrigin3D/left_controller" unique_id=1883924380 instance=ExtResource("18_njldn")]
+
+[node name="right_controller" type="XRController3D" parent="XROrigin3D" unique_id=1657215502]
+tracker = &"/user/hand_pose_controller/right"
+
+[node name="FunctionPickup" parent="XROrigin3D/right_controller" unique_id=704862470 instance=ExtResource("18_njldn")]
+
+[node name="OpenXRFbSceneManager" type="OpenXRFbSceneManager" parent="XROrigin3D" unique_id=908634191]
+default_scene = SubResource("PackedScene_bg7yy")
+auto_create = false
+visible = false
+scenes/global_mesh = SubResource("PackedScene_64m4s")
+
+[node name="FingerTeleport" type="Node3D" parent="XROrigin3D" unique_id=229126656 node_paths=PackedStringArray("xr_origin", "teleport_marker")]
+script = ExtResource("21_tele")
+xr_origin = NodePath("..")
+teleport_marker = NodePath("TeleportMarker")
+
+[node name="TeleportMarker" type="MeshInstance3D" parent="XROrigin3D/FingerTeleport" unique_id=1907866980]
+mesh = SubResource("Mesh_L1_teleport")
+
+[node name="CenterDummy" type="Node3D" parent="." unique_id=1300000002]
+
+[node name="UIAnchor" type="Node3D" parent="." unique_id=1846203517]
+
+[node name="TutorialLabel" type="Label3D" parent="UIAnchor" unique_id=556560943]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -0.7, -0.05, -1)
+pixel_size = 0.0007
+no_depth_test = true
+text = "CONTROLS
+
+Right Thumb + Index: Draw
+Left Thumb + Index: Submit
+Left Thumb + Middle: Clear
+
+Point Left Index + pinch
+Right Thumb + Middle: Teleport"
+font_size = 48
+outline_size = 8
+
+[node name="RecognitionLabel" type="Label3D" parent="UIAnchor" unique_id=2024381983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, -1.1)
+pixel_size = 0.001
+no_depth_test = true
+text = "Ready to write"
+font_size = 64
+outline_size = 8
+
+[node name="StrokeGuide" type="Node3D" parent="UIAnchor" unique_id=520575659]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 0.7, -0.05, -1)
+
+[node name="GuideTitle" type="Label3D" parent="UIAnchor/StrokeGuide" unique_id=1990457984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+pixel_size = 0.0007
+no_depth_test = true
+text = "STROKE ORDER GUIDE"
+font_size = 48
+outline_size = 8
+
+[node name="GuideContent" type="Label3D" parent="UIAnchor/StrokeGuide" unique_id=1528902652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+pixel_size = 0.0007
+no_depth_test = true
+text = "金  METAL — 8 strokes
+丿 ㇏ 一 一 丨 丶 丿 一
+
+木  WOOD — 4 strokes
+一 丨 丿 ㇏
+
+水  WATER — 4 strokes
+亅 ㇇ 丿 ㇏
+
+火  FIRE — 4 strokes
+丶 丿 丿 ㇏
+
+土  EARTH — 3 strokes
+一 丨 一"
+font_size = 40
+outline_size = 6
+
+[node name="start_passthrough" type="Node" parent="." unique_id=394152677]
+script = SubResource("GDScript_6uc5y")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=954595673]
+transform = Transform3D(-0.707, 0.498, -0.503, 0, 0.711, 0.704, 0.707, 0.498, -0.503, 0, 0, 0)
+light_color = Color(0.72, 0.78, 1, 1)
+light_energy = 0.9
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 30.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=195329942]
+
+[node name="ground" type="MeshInstance3D" parent="StaticBody3D" unique_id=1497994064]
+visible = false
+material_override = SubResource("StandardMaterial3D_m2llr")
+mesh = SubResource("PlaneMesh_00q4b")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2146540621]
+shape = SubResource("WorldBoundaryShape3D_307sh")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=625995929]
+environment = SubResource("Environment_c4jos")
+
+[node name="HandDrawing" type="Node3D" parent="." unique_id=741969858 node_paths=PackedStringArray("xr_origin", "recognition_label", "tutorial_label", "stroke_guide", "xr_camera")]
+script = ExtResource("19_2of5o")
+xr_origin = NodePath("../XROrigin3D")
+recognition_label = NodePath("../UIAnchor/RecognitionLabel")
+tutorial_label = NodePath("../UIAnchor/TutorialLabel")
+stroke_guide = NodePath("../UIAnchor/StrokeGuide")
+xr_camera = NodePath("../XROrigin3D/XRCamera3D")
+
+[node name="ElementManager" type="Node3D" parent="." unique_id=913247659 node_paths=PackedStringArray("xr_camera", "xr_origin", "hand_drawing")]
+script = ExtResource("20_a0joh")
+xr_camera = NodePath("../XROrigin3D/XRCamera3D")
+xr_origin = NodePath("../XROrigin3D")
+hand_drawing = NodePath("../HandDrawing")
+water_ball_scene = ExtResource("22_da44y")
+fire_ball_scene = ExtResource("23_180pi")
+
+[node name="Level1Earth" type="Node3D" parent="." unique_id=505909410]
+script = ExtResource("22_lvl1")
+
+[node name="Light" type="OmniLight3D" parent="Level1Earth" unique_id=1710000001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.5, -4)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 1.2
+omni_range = 9.0
+
+[node name="UISpot" type="Marker3D" parent="Level1Earth" unique_id=1300000003]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 7, 0.8)
+
+[node name="StartCliff" type="CSGBox3D" parent="Level1Earth" unique_id=1100000001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 1.5)
+use_collision = true
+size = Vector3(6, 6, 5)
+material = SubResource("Mat_L1_rock")
+
+[node name="FarCliff" type="CSGBox3D" parent="Level1Earth" unique_id=1100000002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -10)
+use_collision = true
+size = Vector3(6, 6, 6)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallLeft" type="CSGBox3D" parent="Level1Earth" unique_id=1100000003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 4.5, -4.5)
+use_collision = true
+size = Vector3(1, 9, 19)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallRight" type="CSGBox3D" parent="Level1Earth" unique_id=1100000004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 4.5, -4.5)
+use_collision = true
+size = Vector3(1, 9, 19)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallBack" type="CSGBox3D" parent="Level1Earth" unique_id=1100000005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 4.5)
+use_collision = true
+size = Vector3(8, 9, 1)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallFar" type="CSGBox3D" parent="Level1Earth" unique_id=1100000006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -13.5)
+use_collision = true
+size = Vector3(8, 9, 1)
+material = SubResource("Mat_L1_rock")
+
+[node name="Doorway" type="CSGBox3D" parent="Level1Earth/WallFar" unique_id=1200000001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+operation = 2
+size = Vector3(1.6, 2.6, 2)
+
+[node name="ChasmFloor" type="CSGBox3D" parent="Level1Earth" unique_id=1100000007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -4)
+size = Vector3(6, 0.2, 6)
+material = SubResource("Mat_L1_chasm")
+
+[node name="EarthPillar" type="CSGBox3D" parent="Level1Earth" unique_id=1100000008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.7, -4)
+use_collision = true
+collision_layer = 0
+size = Vector3(1.6, 6, 1.6)
+material = SubResource("Mat_L1_pillar")
+
+[node name="Rune" type="Label3D" parent="Level1Earth/EarthPillar" unique_id=1100000009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0.81)
+pixel_size = 0.004
+modulate = Color(1, 0.75, 0.3, 1)
+text = "土"
+font_size = 96
+
+[node name="StoneSound" type="AudioStreamPlayer3D" parent="Level1Earth/EarthPillar" unique_id=1600000001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+stream = ExtResource("28_stone")
+unit_size = 15.0
+
+[node name="ChasmSign" type="Label3D" parent="Level1Earth" unique_id=1100000012]
+transform = Transform3D(1, 0, 0, 0, 0.643, 0.766, 0, -0.766, 0.643, 0, 6.15, -0.85)
+pixel_size = 0.0022
+modulate = Color(1, 0.85, 0.55, 1)
+text = "LEVEL 1 · EARTH
+Write 土 to raise the stone"
+font_size = 48
+outline_size = 8
+
+[node name="TeleportHint" type="Label3D" parent="Level1Earth" unique_id=1100000013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.3, -4)
+pixel_size = 0.0045
+modulate = Color(0.5, 0.95, 1, 1)
+text = "Point your LEFT index finger at the stone
+Pinch RIGHT thumb + middle finger to teleport"
+font_size = 40
+outline_size = 10
+
+[node name="Exit" type="Node3D" parent="Level1Earth" unique_id=1100000014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -11.5)
+
+[node name="DoorFrame" type="CSGCombiner3D" parent="Level1Earth/Exit" unique_id=1100000015]
+use_collision = true
+
+[node name="PostLeft" type="CSGBox3D" parent="Level1Earth/Exit/DoorFrame" unique_id=1100000016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.3, 0)
+size = Vector3(0.4, 2.6, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="PostRight" type="CSGBox3D" parent="Level1Earth/Exit/DoorFrame" unique_id=1100000017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.3, 0)
+size = Vector3(0.4, 2.6, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="TopFrame" type="CSGBox3D" parent="Level1Earth/Exit/DoorFrame" unique_id=1100000018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+size = Vector3(2.3, 0.4, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="Door" type="CSGBox3D" parent="Level1Earth/Exit" unique_id=1100000019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+use_collision = true
+size = Vector3(1.5, 2.2, 0.2)
+material = SubResource("Mat_L1_door")
+
+[node name="ExitLabel" type="Label3D" parent="Level1Earth/Exit" unique_id=1100000020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0.3)
+pixel_size = 0.004
+text = "EXIT"
+font_size = 64
+
+[node name="ExitArea" type="Marker3D" parent="Level1Earth" unique_id=1100000021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -10)
+
+[node name="Level2Water" type="Node3D" parent="." unique_id=1200000002]
+script = ExtResource("23_lvl2")
+
+[node name="Light" type="OmniLight3D" parent="Level2Water" unique_id=1710000002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.5, -22)
+light_color = Color(0.4, 0.65, 1, 1)
+light_energy = 1.2
+omni_range = 10.0
+
+[node name="UISpot" type="Marker3D" parent="Level2Water" unique_id=1300000004]
+transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, 0, 7.25, -15.9)
+
+[node name="EntryFloor" type="CSGBox3D" parent="Level2Water" unique_id=1200000003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -16.5)
+use_collision = true
+size = Vector3(8, 6, 5)
+material = SubResource("Mat_L1_rock")
+
+[node name="FarFloor" type="CSGBox3D" parent="Level2Water" unique_id=1200000004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -28.5)
+use_collision = true
+size = Vector3(8, 6, 7)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallLeft" type="CSGBox3D" parent="Level2Water" unique_id=1200000005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 6.5, -23)
+use_collision = true
+size = Vector3(1, 13, 18)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallRight" type="CSGBox3D" parent="Level2Water" unique_id=1200000006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 6.5, -23)
+use_collision = true
+size = Vector3(1, 13, 18)
+material = SubResource("Mat_L1_rock")
+
+[node name="WallBack" type="CSGBox3D" parent="Level2Water" unique_id=1200000007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -32.5)
+use_collision = true
+size = Vector3(10, 13, 1)
+material = SubResource("Mat_L1_rock")
+
+[node name="Doorway" type="CSGBox3D" parent="Level2Water/WallBack" unique_id=1400000001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+operation = 2
+size = Vector3(1.6, 2.6, 2)
+
+[node name="River" type="CSGBox3D" parent="Level2Water" unique_id=1200000008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -22)
+size = Vector3(8, 0.1, 6)
+material = SubResource("Mat_L2_water")
+
+[node name="WaterWheel" type="Node3D" parent="Level2Water" unique_id=1200000009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 6.4, -21.5)
+
+[node name="WheelSound" type="AudioStreamPlayer3D" parent="Level2Water/WaterWheel" unique_id=1600000002]
+stream = ExtResource("29_creak")
+unit_size = 15.0
+
+[node name="Rim" type="CSGCylinder3D" parent="Level2Water/WaterWheel" unique_id=1200000010]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+radius = 1.6
+height = 0.25
+sides = 24
+material = SubResource("Mat_L2_wood")
+
+[node name="Hole" type="CSGCylinder3D" parent="Level2Water/WaterWheel/Rim" unique_id=1200000011]
+operation = 2
+radius = 1.35
+height = 0.4
+sides = 24
+
+[node name="Wood" type="CSGBox3D" parent="Level2Water/WaterWheel" unique_id=1200000012]
+size = Vector3(0.5, 0.12, 3.6)
+material = SubResource("Mat_L2_wood")
+
+[node name="Wood2" type="CSGBox3D" parent="Level2Water/WaterWheel" unique_id=1200000013]
+size = Vector3(0.5, 3.6, 0.12)
+material = SubResource("Mat_L2_wood")
+
+[node name="Wood3" type="CSGBox3D" parent="Level2Water/WaterWheel" unique_id=1200000014]
+transform = Transform3D(1, 0, 0, 0, 0.7071, -0.7071, 0, 0.7071, 0.7071, 0, 0, 0)
+size = Vector3(0.5, 0.12, 3.6)
+material = SubResource("Mat_L2_wood")
+
+[node name="Wood4" type="CSGBox3D" parent="Level2Water/WaterWheel" unique_id=1200000015]
+transform = Transform3D(1, 0, 0, 0, 0.7071, 0.7071, 0, -0.7071, 0.7071, 0, 0, 0)
+size = Vector3(0.5, 0.12, 3.6)
+material = SubResource("Mat_L2_wood")
+
+[node name="Axle" type="CSGBox3D" parent="Level2Water" unique_id=1200000016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 6.4, -21.5)
+size = Vector3(0.9, 0.18, 0.18)
+material = SubResource("Mat_L2_wood")
+
+[node name="WaterTop" type="CSGBox3D" parent="Level2Water" unique_id=1200000017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 8.5, -20.9)
+size = Vector3(0.9, 0.5, 0.9)
+material = SubResource("Mat_L2_wood")
+
+[node name="Inside" type="CSGBox3D" parent="Level2Water/WaterTop" unique_id=1200000018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+operation = 2
+size = Vector3(0.7, 0.5, 0.7)
+
+[node name="WaterTarget" type="Area3D" parent="Level2Water/WaterTop" unique_id=1200000020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+script = ExtResource("24_wtarget")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Water/WaterTop/WaterTarget" unique_id=1200000021]
+shape = SubResource("Shape_L2_target")
+
+[node name="Bracket" type="CSGBox3D" parent="Level2Water/WaterTop" unique_id=1200000022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.25, 0)
+size = Vector3(0.5, 0.15, 0.15)
+material = SubResource("Mat_L2_wood")
+
+[node name="Water" type="CSGBox3D" parent="Level2Water" unique_id=1200000019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 8.5, -20.9)
+size = Vector3(0.68, 0.3, 0.68)
+material = SubResource("Mat_L2_water")
+
+[node name="Waterfall" type="CSGBox3D" parent="Level2Water" unique_id=1200000023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 4.9, -20.75)
+size = Vector3(0.5, 6.7, 0.15)
+material = SubResource("Mat_L2_water")
+
+[node name="BridgePivot" type="Node3D" parent="Level2Water" unique_id=1200000024]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 6, -25)
+
+[node name="Bridge" type="CSGBox3D" parent="Level2Water/BridgePivot" unique_id=1200000025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 3.1)
+use_collision = true
+size = Vector3(2, 0.2, 6.2)
+material = SubResource("Mat_L2_wood")
+
+[node name="TowerLeft" type="CSGBox3D" parent="Level2Water" unique_id=1200000026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 7.75, -25.3)
+use_collision = true
+size = Vector3(0.4, 3.5, 0.4)
+material = SubResource("Mat_L1_pillar")
+
+[node name="TowerRight" type="CSGBox3D" parent="Level2Water" unique_id=1200000027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 7.75, -25.3)
+use_collision = true
+size = Vector3(0.4, 3.5, 0.4)
+material = SubResource("Mat_L1_pillar")
+
+[node name="LevelSign" type="Label3D" parent="Level2Water" unique_id=1200000028]
+transform = Transform3D(1, 0, 0, 0, 0.643, 0.766, 0, -0.766, 0.643, 0, 6.2, -18.75)
+pixel_size = 0.004
+modulate = Color(0.6, 0.85, 1, 1)
+text = "LEVEL 2 · WATER
+Write 水 to turn the water wheel"
+font_size = 48
+outline_size = 8
+
+[node name="BridgeHint" type="Label3D" parent="Level2Water" unique_id=1200000029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.3, -22)
+pixel_size = 0.0045
+modulate = Color(0.5, 0.95, 1, 1)
+text = "Point at the bridge and teleport across"
+font_size = 40
+outline_size = 10
+
+[node name="Exit" type="Node3D" parent="Level2Water" unique_id=1200000030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -30.5)
+
+[node name="DoorFrame" type="CSGCombiner3D" parent="Level2Water/Exit" unique_id=1200000031]
+use_collision = true
+
+[node name="PostLeft" type="CSGBox3D" parent="Level2Water/Exit/DoorFrame" unique_id=1200000032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.3, 0)
+size = Vector3(0.4, 2.6, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="PostRight" type="CSGBox3D" parent="Level2Water/Exit/DoorFrame" unique_id=1200000033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.3, 0)
+size = Vector3(0.4, 2.6, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="TopFrame" type="CSGBox3D" parent="Level2Water/Exit/DoorFrame" unique_id=1200000034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+size = Vector3(2.3, 0.4, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="Door" type="CSGBox3D" parent="Level2Water/Exit" unique_id=1200000035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+use_collision = true
+size = Vector3(1.5, 2.2, 0.2)
+material = SubResource("Mat_L1_door")
+
+[node name="ExitLabel" type="Label3D" parent="Level2Water/Exit" unique_id=1200000036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0.3)
+pixel_size = 0.004
+text = "EXIT"
+font_size = 64
+
+[node name="ExitArea" type="Marker3D" parent="Level2Water" unique_id=1200000037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -28.5)
+
+[node name="Level3Wood" type="Node3D" parent="." unique_id=1400000002]
+script = ExtResource("26_lvl3")
+
+[node name="Light" type="OmniLight3D" parent="Level3Wood" unique_id=1710000003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.5, -43)
+light_color = Color(0.45, 1, 0.5, 1)
+light_energy = 1.2
+omni_range = 10.0
+
+[node name="UISpot" type="Marker3D" parent="Level3Wood" unique_id=1400000003]
+transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, 0, 7.25, -34.9)
+
+[node name="Floor" type="CSGBox3D" parent="Level3Wood" unique_id=1400000004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -35.5)
+use_collision = true
+size = Vector3(8, 6, 5)
+material = SubResource("Mat_L1_rock")
+
+[node name="FarFloor" type="CSGBox3D" parent="Level3Wood" unique_id=1400000005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -51.5)
+use_collision = true
+size = Vector3(8, 6, 7)
+material = SubResource("Mat_L1_rock")
+
+[node name="LeftWall" type="CSGBox3D" parent="Level3Wood" unique_id=1400000006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 6.5, -44)
+use_collision = true
+size = Vector3(1, 13, 22)
+material = SubResource("Mat_L1_rock")
+
+[node name="RightWall" type="CSGBox3D" parent="Level3Wood" unique_id=1400000007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 6.5, -44)
+use_collision = true
+size = Vector3(1, 13, 22)
+material = SubResource("Mat_L1_rock")
+
+[node name="BackWall" type="CSGBox3D" parent="Level3Wood" unique_id=1400000008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -55.5)
+use_collision = true
+size = Vector3(10, 13, 1)
+material = SubResource("Mat_L1_rock")
+
+[node name="Doorway" type="CSGBox3D" parent="Level3Wood/BackWall" unique_id=1500000001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+operation = 2
+size = Vector3(1.6, 2.6, 2)
+
+[node name="Pit" type="CSGBox3D" parent="Level3Wood" unique_id=1400000009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -43)
+size = Vector3(8, 0.2, 10)
+material = SubResource("Mat_L3_dirt")
+
+[node name="TreeSound" type="AudioStreamPlayer3D" parent="Level3Wood" unique_id=1600000003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -43)
+stream = ExtResource("30_tree")
+unit_size = 15.0
+
+[node name="Tree" type="Node3D" parent="Level3Wood" unique_id=1400000010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -43)
+
+[node name="Trunk" type="CSGCylinder3D" parent="Level3Wood/Tree" unique_id=1400000011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+radius = 0.45
+height = 10.0
+sides = 12
+material = SubResource("Mat_L3_bark")
+
+[node name="Top" type="CSGSphere3D" parent="Level3Wood/Tree" unique_id=1400000012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, 0)
+radius = 2.2
+radial_segments = 16
+rings = 8
+material = SubResource("Mat_L3_leaf")
+
+[node name="Branch" type="CSGBox3D" parent="Level3Wood/Tree" unique_id=1400000013]
+transform = Transform3D(0.902, 0, -0.433, 0, 1, 0, 0.433, 0, 0.902, -0.6, 5.75, 1.25)
+size = Vector3(0.22, 0.22, 2)
+material = SubResource("Mat_L3_bark")
+
+[node name="Leaf" type="CSGCylinder3D" parent="Level3Wood/Tree" unique_id=1400000014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 5.94, 2.5)
+use_collision = true
+radius = 1.0
+height = 0.12
+sides = 16
+material = SubResource("Mat_L3_leaf")
+
+[node name="Branch2" type="CSGBox3D" parent="Level3Wood/Tree" unique_id=1400000015]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.65, 5.75, 0)
+size = Vector3(0.22, 0.22, 1.3)
+material = SubResource("Mat_L3_bark")
+
+[node name="Leaf2" type="CSGCylinder3D" parent="Level3Wood/Tree" unique_id=1400000016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 5.94, 0)
+use_collision = true
+radius = 1.0
+height = 0.12
+sides = 16
+material = SubResource("Mat_L3_leaf")
+
+[node name="Branch3" type="CSGBox3D" parent="Level3Wood/Tree" unique_id=1400000027]
+transform = Transform3D(-0.902, 0, -0.433, 0, 1, 0, 0.433, 0, -0.902, -0.6, 5.75, -1.25)
+size = Vector3(0.22, 0.22, 2)
+material = SubResource("Mat_L3_bark")
+
+[node name="Leaf3" type="CSGCylinder3D" parent="Level3Wood/Tree" unique_id=1400000028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 5.94, -2.5)
+use_collision = true
+radius = 1.0
+height = 0.12
+sides = 16
+material = SubResource("Mat_L3_leaf")
+
+[node name="Sign" type="Label3D" parent="Level3Wood" unique_id=1400000017]
+transform = Transform3D(1, 0, 0, 0, 0.643, 0.766, 0, -0.766, 0.643, 0, 6.2, -37.75)
+pixel_size = 0.004
+modulate = Color(0.6, 1, 0.6, 1)
+text = "LEVEL 3 · WOOD
+Write 木 to grow the tree"
+font_size = 48
+outline_size = 8
+
+[node name="Hint" type="Label3D" parent="Level3Wood" unique_id=1400000018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.95, -39)
+pixel_size = 0.0045
+modulate = Color(0.5, 0.95, 1, 1)
+text = "Hop across the leaves"
+font_size = 40
+outline_size = 10
+
+[node name="Exit" type="Node3D" parent="Level3Wood" unique_id=1400000019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -53)
+
+[node name="DoorFrame" type="CSGCombiner3D" parent="Level3Wood/Exit" unique_id=1400000020]
+use_collision = true
+
+[node name="PostLeft" type="CSGBox3D" parent="Level3Wood/Exit/DoorFrame" unique_id=1400000021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.3, 0)
+size = Vector3(0.4, 2.6, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="PostRight" type="CSGBox3D" parent="Level3Wood/Exit/DoorFrame" unique_id=1400000022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.3, 0)
+size = Vector3(0.4, 2.6, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="TopFrame" type="CSGBox3D" parent="Level3Wood/Exit/DoorFrame" unique_id=1400000023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+size = Vector3(2.3, 0.4, 0.5)
+material = SubResource("Mat_L1_pillar")
+
+[node name="Door" type="CSGBox3D" parent="Level3Wood/Exit" unique_id=1400000024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+use_collision = true
+size = Vector3(1.5, 2.2, 0.2)
+material = SubResource("Mat_L1_door")
+
+[node name="ExitLabel" type="Label3D" parent="Level3Wood/Exit" unique_id=1400000025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0.3)
+pixel_size = 0.004
+text = "EXIT"
+font_size = 64
+
+[node name="ExitArea" type="Marker3D" parent="Level3Wood" unique_id=1400000026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -51)
+
+[node name="Level4Forge" type="Node3D" parent="." unique_id=1500000002]
+script = ExtResource("27_lvl4")
+
+[node name="UISpot" type="Marker3D" parent="Level4Forge" unique_id=1500000003]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 7.1, -57)
+
+[node name="Floor" type="CSGBox3D" parent="Level4Forge" unique_id=1500000004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -65)
+use_collision = true
+size = Vector3(10, 6, 18)
+material = SubResource("Mat_L1_rock")
+
+[node name="LeftWall" type="CSGBox3D" parent="Level4Forge" unique_id=1500000005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 6.5, -65)
+use_collision = true
+size = Vector3(1, 13, 20)
+material = SubResource("Mat_L1_rock")
+
+[node name="RightWall" type="CSGBox3D" parent="Level4Forge" unique_id=1500000006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 6.5, -65)
+use_collision = true
+size = Vector3(1, 13, 20)
+material = SubResource("Mat_L1_rock")
+
+[node name="BackWall" type="CSGBox3D" parent="Level4Forge" unique_id=1500000007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -74.5)
+use_collision = true
+size = Vector3(12, 13, 1)
+material = SubResource("Mat_L1_rock")
+
+[node name="GateWall" type="CSGBox3D" parent="Level4Forge" unique_id=1500000008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -68)
+use_collision = true
+size = Vector3(10, 13, 1)
+material = SubResource("Mat_L1_rock")
+
+[node name="Opening" type="CSGBox3D" parent="Level4Forge/GateWall" unique_id=1500000009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+operation = 2
+size = Vector3(2.4, 3.4, 2)
+
+[node name="Gate" type="CSGBox3D" parent="Level4Forge" unique_id=1500000010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.55, -68)
+use_collision = true
+size = Vector3(2.3, 3.1, 0.2)
+material = SubResource("Mat_L4_iron")
+
+[node name="Lock" type="CSGBox3D" parent="Level4Forge/Gate" unique_id=1500000011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.15)
+size = Vector3(0.35, 0.4, 0.15)
+material = SubResource("Mat_L4_gold")
+
+[node name="Forge" type="Node3D" parent="Level4Forge" unique_id=1500000012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 6, -62)
+
+[node name="Body" type="CSGBox3D" parent="Level4Forge/Forge" unique_id=1500000013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+use_collision = true
+size = Vector3(1.8, 1.6, 1.6)
+material = SubResource("Mat_L4_soot")
+
+[node name="Mouth" type="CSGBox3D" parent="Level4Forge/Forge/Body" unique_id=1500000014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.099999905, 0.5)
+operation = 2
+size = Vector3(1, 0.8, 1)
+
+[node name="Chimney" type="CSGBox3D" parent="Level4Forge/Forge" unique_id=1500000015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -0.3)
+size = Vector3(0.7, 3.5, 0.7)
+material = SubResource("Mat_L4_soot")
+
+[node name="FireTarget" type="Area3D" parent="Level4Forge/Forge" unique_id=152817941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64973354, 0.38766098)
+script = ExtResource("32_3gry1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level4Forge/Forge/FireTarget" unique_id=120273379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0020751953, 0, 0)
+shape = SubResource("BoxShape3D_kina7")
+
+[node name="Anvil" type="CSGBox3D" parent="Level4Forge" unique_id=1500000018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 6.25, -60.8)
+use_collision = true
+size = Vector3(0.7, 0.5, 0.35)
+material = SubResource("Mat_L4_iron")
+
+[node name="Torches" type="Node3D" parent="Level4Forge" unique_id=1500000019]
+
+[node name="Torch" type="Node3D" parent="Level4Forge/Torches" unique_id=1500000020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, 7.4, -59)
+
+[node name="Stick" type="CSGBox3D" parent="Level4Forge/Torches/Torch" unique_id=1500000021]
+size = Vector3(0.1, 0.6, 0.1)
+material = SubResource("Mat_L3_bark")
+
+[node name="Flame" type="CSGSphere3D" parent="Level4Forge/Torches/Torch" unique_id=1500000022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+radius = 0.13
+radial_segments = 8
+rings = 4
+material = SubResource("Mat_L4_fire")
+
+[node name="Light" type="OmniLight3D" parent="Level4Forge/Torches/Torch/Flame" unique_id=1500000023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.1, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.0
+omni_range = 4.0
+
+[node name="Torch2" type="Node3D" parent="Level4Forge/Torches" unique_id=1500000024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.85, 7.4, -58.5)
+
+[node name="Stick" type="CSGBox3D" parent="Level4Forge/Torches/Torch2" unique_id=1500000025]
+size = Vector3(0.1, 0.6, 0.1)
+material = SubResource("Mat_L3_bark")
+
+[node name="Flame" type="CSGSphere3D" parent="Level4Forge/Torches/Torch2" unique_id=1500000026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+radius = 0.13
+radial_segments = 8
+rings = 4
+material = SubResource("Mat_L4_fire")
+
+[node name="Light" type="OmniLight3D" parent="Level4Forge/Torches/Torch2/Flame" unique_id=1500000027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3000002, 0.099999905, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.0
+omni_range = 4.0
+
+[node name="Torch3" type="Node3D" parent="Level4Forge/Torches" unique_id=1500000028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, 7.4, -65)
+
+[node name="Stick" type="CSGBox3D" parent="Level4Forge/Torches/Torch3" unique_id=1500000029]
+size = Vector3(0.1, 0.6, 0.1)
+material = SubResource("Mat_L3_bark")
+
+[node name="Flame" type="CSGSphere3D" parent="Level4Forge/Torches/Torch3" unique_id=1500000030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+radius = 0.13
+radial_segments = 8
+rings = 4
+material = SubResource("Mat_L4_fire")
+
+[node name="Light" type="OmniLight3D" parent="Level4Forge/Torches/Torch3/Flame" unique_id=1500000031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.1, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.0
+omni_range = 4.0
+
+[node name="Torch4" type="Node3D" parent="Level4Forge/Torches" unique_id=1500000032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.85, 7.4, -66)
+
+[node name="Stick" type="CSGBox3D" parent="Level4Forge/Torches/Torch4" unique_id=1500000033]
+size = Vector3(0.1, 0.6, 0.1)
+material = SubResource("Mat_L3_bark")
+
+[node name="Flame" type="CSGSphere3D" parent="Level4Forge/Torches/Torch4" unique_id=1500000034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+radius = 0.13
+radial_segments = 8
+rings = 4
+material = SubResource("Mat_L4_fire")
+
+[node name="Light" type="OmniLight3D" parent="Level4Forge/Torches/Torch4/Flame" unique_id=1500000035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.1, 0)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.0
+omni_range = 4.0
+
+[node name="Key" type="Node3D" parent="Level4Forge" unique_id=1500000036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 6.65, -62.30631)
+
+[node name="Ring" type="CSGTorus3D" parent="Level4Forge/Key" unique_id=1500000037]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.3, 0, 0)
+inner_radius = 0.1
+outer_radius = 0.2
+sides = 12
+material = SubResource("Mat_L4_gold")
+
+[node name="Shaft" type="CSGBox3D" parent="Level4Forge/Key" unique_id=1500000038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0)
+size = Vector3(0.5, 0.06, 0.06)
+material = SubResource("Mat_L4_gold")
+
+[node name="Tooth" type="CSGBox3D" parent="Level4Forge/Key" unique_id=1500000039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.08, 0)
+size = Vector3(0.06, 0.14, 0.06)
+material = SubResource("Mat_L4_gold")
+
+[node name="Sign" type="Label3D" parent="Level4Forge" unique_id=1500000040]
+transform = Transform3D(1, 0, 0, 0, 0.643, 0.766, 0, -0.766, 0.643, 0, 6.2, -59.2)
+pixel_size = 0.004
+modulate = Color(1, 0.75, 0.45, 1)
+text = "LEVEL 4 · THE FORGE
+Write 火 to light the forge"
+font_size = 48
+outline_size = 8
+
+[node name="TheEnd" type="Label3D" parent="Level4Forge" unique_id=1500000041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.2, -73.9)
+modulate = Color(1, 0.85, 0.4, 1)
+text = "YOU MASTERED THE FIVE ELEMENTS
+土  水  木  火  金
+Thanks for playing!"
+font_size = 64
+
+[node name="ExitArea" type="Marker3D" parent="Level4Forge" unique_id=1500000042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -71)
+
+[connection signal="value_changed" from="content/record" to="content/recieve_signals" method="_on_record_value_changed"]
+[connection signal="value_changed" from="content/play" to="content/recieve_signals" method="_on_play_value_changed"]
+[connection signal="value_changed" from="content/on_off" to="content/recieve_signals" method="_on_button_1_value_changed"]
+[connection signal="value_changed" from="content/toggle" to="content/recieve_signals" method="_on_button_2_value_changed"]
+[connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
+[connection signal="pose_started" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_started"]
+[connection signal="pose_ended" from="XROrigin3D/right/HandPoseDetector" to="XROrigin3D/right" method="_on_hand_pose_detector_pose_ended"]
+[connection signal="pose_started" from="XROrigin3D/right/HandPoseDetector" to="XROrigin3D/right" method="_on_hand_pose_detector_pose_started"]
+
+[editable path="XROrigin3D/left/LeftHandHumanoid2"]
+[editable path="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D/tip5"]
+[editable path="XROrigin3D/right/RightHandHumanoid2"]
