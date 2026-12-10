@@ -1,4 +1,5 @@
 extends Node3D
+#Teleport across the tree after writing the correct character
 
 @onready var drawing = $"../HandDrawing"
 @onready var cam = $"../XROrigin3D/XRCamera3D"

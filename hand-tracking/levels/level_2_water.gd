@@ -1,5 +1,6 @@
 
 extends Node3D
+#Write  水, the ball hits the water, wheel spins, and drawbridge goes down
 
 @onready var drawing = $"../HandDrawing"
 @onready var cam = $"../XROrigin3D/XRCamera3D"

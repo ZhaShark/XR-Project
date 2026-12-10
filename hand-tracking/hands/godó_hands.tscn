@@ -13,9 +13,9 @@
 [ext_resource type="Script" uid="uid://by434t17106ou" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="11_cvdvv"]
 [ext_resource type="Resource" uid="uid://dhbqusuodrl3r" path="res://addons/hand_pose_detector/poses/fist.tres" id="12_q0m23"]
 [ext_resource type="Script" uid="uid://cmyxeshkakwd8" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="13_da44y"]
-[ext_resource type="PackedScene" uid="uid://l35dyv051vu4" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
+[ext_resource type="PackedScene" uid="uid://du4uq70fwixae" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
 [ext_resource type="PackedScene" uid="uid://cend6ikv2su2t" path="res://hands/tip.tscn" id="15_3gry1"]
-[ext_resource type="PackedScene" uid="uid://bmqbrnfy085dr" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
+[ext_resource type="PackedScene" uid="uid://dpttsa8o4dxg6" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_f4vkd"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
 [ext_resource type="Script" uid="uid://dralaq8yxh8it" path="res://hands/hand_drawing/hand_drawing.gd" id="19_2of5o"]
@@ -32,7 +32,6 @@
 [ext_resource type="AudioStream" uid="uid://cr72p7c8kdxhr" path="res://Audio/wood-creaking.mp3" id="29_creak"]
 [ext_resource type="AudioStream" uid="uid://bcrs3pr3nldme" path="res://Audio/TreeSoundImpact.mp3" id="30_tree"]
 [ext_resource type="Script" uid="uid://4dovadc81jaj" path="res://hands/fire_target.gd" id="32_3gry1"]
-[ext_resource type="AudioStream" uid="uid://b4nqdq3mbpjw8" path="res://Audio/CastAudio.mp3" id="32_n6pw6"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_cvdvv")
@@ -208,10 +207,28 @@ size = Vector2(100, 100)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_307sh"]
 
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_dusk"]
+sky_top_color = Color(0.07, 0.09, 0.23, 1)
+sky_horizon_color = Color(0.42, 0.3, 0.38, 1)
+sky_curve = 0.2
+ground_bottom_color = Color(0.05, 0.045, 0.05, 1)
+ground_horizon_color = Color(0.3, 0.24, 0.27, 1)
+
+[sub_resource type="Sky" id="Sky_dusk"]
+sky_material = SubResource("SkyMat_dusk")
+
 [sub_resource type="Environment" id="Environment_c4jos"]
-background_mode = 1
+background_mode = 2
+sky = SubResource("Sky_dusk")
 ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_color = Color(0.56, 0.54, 0.64, 1)
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.36, 0.27, 0.34, 1)
+fog_density = 0.012
+fog_sky_affect = 0.0
 
 [sub_resource type="StandardMaterial3D" id="Mat_L1_rock"]
 albedo_color = Color(0.42, 0.36, 0.3, 1)
@@ -258,7 +275,7 @@ metallic = 1.0
 roughness = 0.3
 emission_enabled = true
 emission = Color(1, 0.7, 0.1, 1)
-emission_energy_multiplier = 0.6
+emission_energy_multiplier = 1.5
 
 [sub_resource type="StandardMaterial3D" id="Mat_L4_soot"]
 albedo_color = Color(0.18, 0.16, 0.15, 1)
@@ -267,8 +284,10 @@ albedo_color = Color(0.18, 0.16, 0.15, 1)
 size = Vector3(1.0671387, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="Mat_L4_fire"]
-shading_mode = 0
 albedo_color = Color(1, 0.5, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.45, 0.08, 1)
+emission_energy_multiplier = 3.0
 
 [node name="root" type="Node3D" unique_id=1496378130]
 
@@ -365,12 +384,12 @@ metadata/_custom_type_script = "uid://8qemx50ogm7m"
 
 [node name="LeftHandHumanoid2" parent="XROrigin3D/left" unique_id=1738900531 instance=ExtResource("14_180pi")]
 
-[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1781882275) index="0" unique_id=168089125]
+[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 150273102) index="0" unique_id=47885808]
 surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
 
-[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1781882275) index="1" unique_id=269424477]
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 150273102) index="1" unique_id=269424477]
 
-[node name="tip5" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1781882275) index="2" unique_id=740102888 instance=ExtResource("15_3gry1")]
+[node name="tip5" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 150273102) index="2" unique_id=740102888 instance=ExtResource("15_3gry1")]
 transform = Transform3D(0.01489234, 0.39270008, 0.919546, -0.9930924, 0.11285266, -0.03211129, -0.11638325, -0.91271573, 0.39166808, -0.01110013, 0.04294307, -0.17161417)
 bone_name = "LeftIndexTip"
 bone_idx = 9
@@ -401,7 +420,7 @@ metadata/_custom_type_script = "uid://8qemx50ogm7m"
 
 [node name="RightHandHumanoid2" parent="XROrigin3D/right" unique_id=1270115842 instance=ExtResource("16_n6pw6")]
 
-[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 1957574224) index="0" unique_id=261426182]
+[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 1885263796) index="0" unique_id=1906469677]
 bones/0/position = Vector3(-0.009999533, 0.020026566, 3.5932288e-05)
 bones/0/rotation = Quaternion(0.15032642, 0.82222533, -0.41320056, -0.36140388)
 bones/0/scale = Vector3(0.99999976, 0.9999999, 0.9999999)
@@ -415,7 +434,7 @@ bones/13/scale = Vector3(1, 1.0000002, 1.0000001)
 [node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="0" unique_id=514983887]
 hand_tracker = &"/user/hand_tracker/right"
 
-[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=2070582841]
+[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=1857489177]
 surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
 
 [node name="tip5" type="BoneAttachment3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="2" unique_id=732703088]
@@ -528,7 +547,12 @@ outline_size = 6
 script = SubResource("GDScript_6uc5y")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=954595673]
-transform = Transform3D(-0.486978, -0.857167, -0.16768, -0.325568, -1.4231e-08, 0.945518, -0.810468, 0.515038, -0.279066, 0, 0, 0)
+transform = Transform3D(-0.707, 0.498, -0.503, 0, 0.711, 0.704, 0.707, 0.498, -0.503, 0, 0, 0)
+light_color = Color(0.72, 0.78, 1, 1)
+light_energy = 0.9
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 30.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=195329942]
 
@@ -562,6 +586,12 @@ fire_ball_scene = ExtResource("23_180pi")
 
 [node name="Level1Earth" type="Node3D" parent="." unique_id=505909410]
 script = ExtResource("22_lvl1")
+
+[node name="Light" type="OmniLight3D" parent="Level1Earth" unique_id=1710000001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.5, -4)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 1.2
+omni_range = 9.0
 
 [node name="UISpot" type="Marker3D" parent="Level1Earth" unique_id=1300000003]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 7, 0.8)
@@ -687,6 +717,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -10)
 
 [node name="Level2Water" type="Node3D" parent="." unique_id=1200000002]
 script = ExtResource("23_lvl2")
+
+[node name="Light" type="OmniLight3D" parent="Level2Water" unique_id=1710000002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.5, -22)
+light_color = Color(0.4, 0.65, 1, 1)
+light_energy = 1.2
+omni_range = 10.0
 
 [node name="UISpot" type="Marker3D" parent="Level2Water" unique_id=1300000004]
 transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, 0, 7.25, -15.9)
@@ -883,6 +919,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -28.5)
 [node name="Level3Wood" type="Node3D" parent="." unique_id=1400000002]
 script = ExtResource("26_lvl3")
 
+[node name="Light" type="OmniLight3D" parent="Level3Wood" unique_id=1710000003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.5, -43)
+light_color = Color(0.45, 1, 0.5, 1)
+light_energy = 1.2
+omni_range = 10.0
+
 [node name="UISpot" type="Marker3D" parent="Level3Wood" unique_id=1400000003]
 transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, 0, 7.25, -34.9)
 
@@ -1042,7 +1084,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -51)
 
 [node name="Level4Forge" type="Node3D" parent="." unique_id=1500000002]
 script = ExtResource("27_lvl4")
-fireball_hit_audio = ExtResource("32_n6pw6")
 
 [node name="UISpot" type="Marker3D" parent="Level4Forge" unique_id=1500000003]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 7.1, -57)

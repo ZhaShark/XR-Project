@@ -21,9 +21,27 @@ func _ready():
 
 	key.hide()
 	$TheEnd.hide()
+	if fireball_hit_audio == null:
+		fireball_hit_audio = preload("res://Audio/CastAudio.mp3")
 
 	drawing.character_recognized.connect(_on_drawn)
 	$Forge/FireTarget.hit.connect(light_forge)
+	get_tree().node_added.connect(_on_node_added)
+
+
+func _on_node_added(node):
+	if node.scene_file_path == "res://FireEffect.tscn":
+		fireball_sounds.call_deferred(node)
+
+
+func fireball_sounds(ball):
+	if not is_instance_valid(ball):
+		return
+	var whoosh = AudioStreamPlayer3D.new()
+	whoosh.stream = preload("res://Audio/Fireball.mp3")
+	whoosh.unit_size = 15
+	ball.add_child(whoosh)
+	whoosh.play()
 
 
 func _process(_delta):
