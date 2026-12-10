@@ -5,6 +5,7 @@ extends Node3D
 @export var xr_origin: XROrigin3D
 @export var hand_drawing: Node3D
 @export var water_ball_scene: PackedScene
+@export var fire_ball_scene: PackedScene
 
 @export var spawn_distance: float = 1.2
 @export var open_hand_ratio_threshold: float = 0.80
@@ -154,7 +155,7 @@ func check_left_hand_open():
 		print("Extended fingers: ", extended_fingers)
 		print("Current element: ", current_character)
 
-		if current_character == "水":
+		if current_character == "水" or current_character == "火":
 
 			if shoot_cooldown_timer <= 0.0:
 
@@ -164,7 +165,11 @@ func check_left_hand_open():
 
 				var palm_position = xr_origin.to_global(palm)
 
-				shoot_water_ball(palm_position)
+				if current_character == "水":
+					shoot_water_ball(palm_position)
+
+				elif current_character == "火":
+					shoot_fire_ball(palm_position)
 
 				shoot_cooldown_timer = shoot_cooldown
 
@@ -198,6 +203,35 @@ func shoot_water_ball(hand_position: Vector3):
 	)
 
 	print("WATER BALL SHOT!")
+
+
+func shoot_fire_ball(hand_position: Vector3):
+
+	if fire_ball_scene == null:
+		print("FireEffects scene is not assigned!")
+		return
+
+	if xr_camera == null:
+		return
+
+	var direction = (
+		-xr_camera.global_transform.basis.z
+	).normalized()
+
+	var fire_ball = fire_ball_scene.instantiate() as Area3D
+
+	if fire_ball == null:
+		return
+
+	add_child(fire_ball)
+
+	fire_ball.call(
+		"launch",
+		hand_position + direction * 0.12,
+		direction
+	)
+
+	print("FIRE BALL SHOT!")
 
 
 func spawn_element(

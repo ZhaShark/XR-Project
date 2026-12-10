@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cunjgwlqt6vfb"]
+
+[ext_resource type="Script" uid="uid://cyt2rpndqeef0" path="res://FireEffects.gd" id="1_nljhp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kina7"]
+radius = 0.15
+
+[sub_resource type="SphereMesh" id="SphereMesh_8rn8y"]
+radius = 0.15
+height = 0.3
+
+[node name="Area3D" type="Area3D" unique_id=407198305]
+script = ExtResource("1_nljhp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1678222845]
+shape = SubResource("SphereShape3D_kina7")
+
+[node name="FireShape" type="MeshInstance3D" parent="." unique_id=684710417]
+mesh = SubResource("SphereMesh_8rn8y")
+
+[node name="FireEffects" type="GPUParticles3D" parent="." unique_id=1125204604]

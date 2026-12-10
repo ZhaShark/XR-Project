@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://di4s10fu7ggf0" path="res://levels/FingerTeleport.gd" id="21_tele"]
 [ext_resource type="PackedScene" uid="uid://dj75dx8b43gky" path="res://WaterEffects.tscn" id="22_da44y"]
 [ext_resource type="Script" uid="uid://d4nyjj845vec7" path="res://levels/level_1_earth.gd" id="22_lvl1"]
+[ext_resource type="PackedScene" uid="uid://cunjgwlqt6vfb" path="res://FireEffect.tscn" id="23_180pi"]
 [ext_resource type="Script" uid="uid://x0htckigjalr" path="res://levels/level_2_water.gd" id="23_lvl2"]
 [ext_resource type="Script" uid="uid://cislvwfuqlvni" path="res://levels/water_target.gd" id="24_wtarget"]
 [ext_resource type="Script" uid="uid://bahm4on0q88hv" path="res://levels/level_3_wood.gd" id="26_lvl3"]
@@ -30,6 +31,8 @@
 [ext_resource type="AudioStream" uid="uid://7u61a7xft61q" path="res://Audio/moving-stone.mp3" id="28_stone"]
 [ext_resource type="AudioStream" uid="uid://cr72p7c8kdxhr" path="res://Audio/wood-creaking.mp3" id="29_creak"]
 [ext_resource type="AudioStream" uid="uid://bcrs3pr3nldme" path="res://Audio/TreeSoundImpact.mp3" id="30_tree"]
+[ext_resource type="Script" uid="uid://4dovadc81jaj" path="res://hands/fire_target.gd" id="32_3gry1"]
+[ext_resource type="AudioStream" uid="uid://b4nqdq3mbpjw8" path="res://Audio/CastAudio.mp3" id="32_n6pw6"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_cvdvv")
@@ -259,6 +262,9 @@ emission_energy_multiplier = 0.6
 
 [sub_resource type="StandardMaterial3D" id="Mat_L4_soot"]
 albedo_color = Color(0.18, 0.16, 0.15, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kina7"]
+size = Vector3(1.0671387, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="Mat_L4_fire"]
 shading_mode = 0
@@ -552,6 +558,7 @@ xr_camera = NodePath("../XROrigin3D/XRCamera3D")
 xr_origin = NodePath("../XROrigin3D")
 hand_drawing = NodePath("../HandDrawing")
 water_ball_scene = ExtResource("22_da44y")
+fire_ball_scene = ExtResource("23_180pi")
 
 [node name="Level1Earth" type="Node3D" parent="." unique_id=505909410]
 script = ExtResource("22_lvl1")
@@ -1035,6 +1042,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -51)
 
 [node name="Level4Forge" type="Node3D" parent="." unique_id=1500000002]
 script = ExtResource("27_lvl4")
+fireball_hit_audio = ExtResource("32_n6pw6")
 
 [node name="UISpot" type="Marker3D" parent="Level4Forge" unique_id=1500000003]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 7.1, -57)
@@ -1095,7 +1103,7 @@ size = Vector3(1.8, 1.6, 1.6)
 material = SubResource("Mat_L4_soot")
 
 [node name="Mouth" type="CSGBox3D" parent="Level4Forge/Forge/Body" unique_id=1500000014]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.099999905, 0.5)
 operation = 2
 size = Vector3(1, 0.8, 1)
 
@@ -1104,16 +1112,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -0.3)
 size = Vector3(0.7, 3.5, 0.7)
 material = SubResource("Mat_L4_soot")
 
-[node name="Fire" type="CSGSphere3D" parent="Level4Forge/Forge" unique_id=1500000016]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.2)
-radius = 0.35
-material = SubResource("Mat_L4_fire")
+[node name="FireTarget" type="Area3D" parent="Level4Forge/Forge" unique_id=152817941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64973354, 0.38766098)
+script = ExtResource("32_3gry1")
 
-[node name="Light" type="OmniLight3D" parent="Level4Forge/Forge/Fire" unique_id=1500000017]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.6)
-light_color = Color(1, 0.55, 0.2, 1)
-light_energy = 3.0
-omni_range = 6.0
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level4Forge/Forge/FireTarget" unique_id=120273379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0020751953, 0, 0)
+shape = SubResource("BoxShape3D_kina7")
 
 [node name="Anvil" type="CSGBox3D" parent="Level4Forge" unique_id=1500000018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 6.25, -60.8)
@@ -1204,7 +1209,7 @@ light_energy = 2.0
 omni_range = 4.0
 
 [node name="Key" type="Node3D" parent="Level4Forge" unique_id=1500000036]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 6.65, -61.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 6.65, -62.30631)
 
 [node name="Ring" type="CSGTorus3D" parent="Level4Forge/Key" unique_id=1500000037]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.3, 0, 0)

@@ -1,4 +1,3 @@
-
 extends Node3D
 
 @export var xr_origin: XROrigin3D
