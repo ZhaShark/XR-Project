@@ -1,3 +1,4 @@
+
 extends Node3D
 
 @onready var drawing = $"../HandDrawing"
@@ -6,14 +7,14 @@ extends Node3D
 @onready var bridge = $BridgePivot/Bridge
 @onready var door = $Exit/Door
 
-var started = false  # player has come through the doorway
+var started = false
 var solved = false
 var wheel_on = false
 var done = false
 
 
 func _ready():
-	bridge.collision_layer = 0  
+	bridge.collision_layer = 0
 	$Waterfall.hide()
 	$Water.hide()
 	$BridgeHint.hide()
@@ -24,7 +25,7 @@ func _ready():
 func _process(delta):
 	if not started and cam.global_position.z < -14:
 		started = true
-		ui.global_transform = $UISpot.global_transform 
+		ui.global_transform = $UISpot.global_transform
 
 	if wheel_on:
 		$WaterWheel.rotate_x(-1.2 * delta)
@@ -39,26 +40,19 @@ func _process(delta):
 func _on_drawn(character, pos):
 	if not started or solved or character != "水":
 		return
+
 	solved = true
-
-	var ball = preload("res://WaterEffects.tscn").instantiate()
-	if ball.get_script() == null:
-		ball.set_script(preload("res://WaterEffects.gd"))
-	var dir = ($WaterTop/WaterTarget.global_position - pos).normalized()
-	ball.position = pos + dir * 0.5
-	add_child(ball)
-	ball.launch(pos + dir * 0.5, dir)
-
-	get_tree().create_timer(4.0).timeout.connect(water_hit)  
 
 
 func water_hit():
 	if wheel_on or not solved:
 		return
+
 	wheel_on = true
 	$WaterWheel/WheelSound.play()
 	$Water.show()
 	$Waterfall.show()
+
 	var t = create_tween()
 	t.tween_interval(1.0)
 	t.tween_property($BridgePivot, "rotation:x", 0.0, 3.0).set_trans(Tween.TRANS_SINE)
