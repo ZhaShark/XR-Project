@@ -56,6 +56,7 @@ func water_hit():
 	if wheel_on or not solved:
 		return
 	wheel_on = true
+	$WaterWheel/WheelSound.play()
 	$Water.show()
 	$Waterfall.show()
 	var t = create_tween()

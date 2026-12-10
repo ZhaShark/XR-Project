@@ -45,6 +45,13 @@ func _on_drawn(character, pos):
 
 
 func shoot_fireball(from):
+	var cast = AudioStreamPlayer3D.new()
+	cast.stream = preload("res://Audio/CastAudio.mp3")
+	add_child(cast)
+	cast.global_position = from
+	cast.play()
+	cast.finished.connect(cast.queue_free)
+
 	var ball = MeshInstance3D.new()
 	ball.mesh = SphereMesh.new()
 	ball.mesh.radius = 0.15
@@ -52,9 +59,17 @@ func shoot_fireball(from):
 	ball.material_override = $Forge/Fire.material
 	add_child(ball)
 	ball.global_position = from
+
+	var whoosh = AudioStreamPlayer3D.new()
+	whoosh.stream = preload("res://Audio/Fireball.mp3")
+	whoosh.unit_size = 15
+	ball.add_child(whoosh)
+	whoosh.play()
+	whoosh.finished.connect(ball.queue_free)
+
 	var t = create_tween()
 	t.tween_property(ball, "global_position", $Forge/Fire.global_position, 0.8)
-	t.tween_callback(ball.queue_free)
+	t.tween_callback(ball.hide)
 	t.tween_callback(light_forge)
 
 

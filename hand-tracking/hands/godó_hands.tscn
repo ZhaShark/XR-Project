@@ -27,6 +27,8 @@
 [ext_resource type="Script" uid="uid://bahm4on0q88hv" path="res://levels/level_3_wood.gd" id="26_lvl3"]
 [ext_resource type="Script" uid="uid://cx25m60slbev4" path="res://levels/level_4_forge.gd" id="27_lvl4"]
 [ext_resource type="AudioStream" uid="uid://7u61a7xft61q" path="res://Audio/moving-stone.mp3" id="28_stone"]
+[ext_resource type="AudioStream" uid="uid://cr72p7c8kdxhr" path="res://Audio/wood-creaking.mp3" id="29_creak"]
+[ext_resource type="AudioStream" uid="uid://bcrs3pr3nldme" path="res://Audio/TreeSoundImpact.mp3" id="30_tree"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_cvdvv")
@@ -722,6 +724,10 @@ material = SubResource("Mat_L2_water")
 [node name="WaterWheel" type="Node3D" parent="Level2Water" unique_id=1200000009]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 6.4, -21.5)
 
+[node name="WheelSound" type="AudioStreamPlayer3D" parent="Level2Water/WaterWheel" unique_id=1600000002]
+stream = ExtResource("29_creak")
+unit_size = 15.0
+
 [node name="Rim" type="CSGCylinder3D" parent="Level2Water/WaterWheel" unique_id=1200000010]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
 radius = 1.6
@@ -909,6 +915,11 @@ size = Vector3(1.6, 2.6, 2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -43)
 size = Vector3(8, 0.2, 10)
 material = SubResource("Mat_L3_dirt")
+
+[node name="TreeSound" type="AudioStreamPlayer3D" parent="Level3Wood" unique_id=1600000003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -43)
+stream = ExtResource("30_tree")
+unit_size = 15.0
 
 [node name="Tree" type="Node3D" parent="Level3Wood" unique_id=1400000010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -43)

@@ -36,6 +36,7 @@ func _on_drawn(character, _pos):
 	if not started or solved or character != "木":
 		return
 	solved = true
+	$TreeSound.play()
 	var t = create_tween()
 	t.tween_property(tree, "scale", Vector3.ONE, 4.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	t.tween_callback(func():
