@@ -43,7 +43,7 @@ There will be 5 different elements in the game:
 - OpenXR tracking follow the fingertip, and finger path is drawn as 3D strokes.
 - Strokes are compared with saved templates of the characters.
 - Each character triggers its element. Water and fire spawn projectiles from the left palm.
-- a ray from the pointing fingers finds a walkabkle floor and moves the player there
+- a ray from the pointing fingers finds a walkable floor and moves the player there
 
 # List of classes/assets in the project
 
