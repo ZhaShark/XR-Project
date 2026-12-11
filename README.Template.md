@@ -63,5 +63,5 @@ I learned how to build a game in VR with OpenXR and hand tracking, and how diffe
 Balancing the game was also much more difficult and different than a normal game, certain platforms had to be adjusted depending on how far the player in VR can see and reach, which isn't usually a problem in a normal game.
 
 # Proposal submitted earlier can go here:
-See [PROPOSAL.md](PROPOSAL.md)
+See [PROPOSAL.md](README.md)
 
